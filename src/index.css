@@ -1848,3 +1848,35 @@ body { overscroll-behavior-y: none; }
 }
 .rt-next { font-size: 0.82rem; color: var(--ink-2); }
 .rt-next b { color: var(--accent); }
+
+/* ---------- dashboard v3: merged display case, streak, texture ---------- */
+/* subtle flour-dust dots across the page */
+body {
+  background-image: radial-gradient(rgba(180, 148, 104, 0.14) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+.hero-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.hero-meta .rank-plaque { margin-bottom: 0; }
+.streak-chip {
+  background: linear-gradient(#e2703a, #c05c30); color: #fff;
+  font-weight: 800; font-size: 0.8rem; padding: 5px 14px; border-radius: 999px;
+  box-shadow: 0 3px 8px rgba(192, 92, 48, 0.4);
+}
+
+/* display case — product card + its own muffin tray inside */
+.case-sec { margin-top: 22px; }
+.case-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px; margin-top: 12px;
+}
+.case-card {
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+}
+.case-card.mastered { border-color: var(--gold); background: #fbf3df; }
+.case-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.case-emoji { font-size: 1.8rem; }
+.case-title { display: flex; flex-direction: column; }
+.case-title small { color: var(--muted); font-size: 0.74rem; }
+.case-card .tray-master { margin-left: auto; }
+.case-card .mini-bar { margin-top: 12px; }

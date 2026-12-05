@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useProgress } from '../context/ProgressContext'
 import { useAuth } from '../context/AuthContext'
 import { levels, isProductMastered } from '../data/levels'
@@ -11,13 +12,37 @@ const cards = [
   { to: '#/progress', icon: 'chart', title: 'Progress', text: 'Your journey' },
 ]
 
+// Baker rank tiers — ordered from lowest to highest.
+const RANKS = [
+  { stars: 0, label: 'Kitchen Newbie', icon: '🌱' },
+  { stars: 1, label: 'Junior Baker', icon: '🥄' },
+  { stars: 4, label: 'Apprentice Baker', icon: '🧁' },
+  { stars: 8, label: 'Skilled Baker', icon: '🥖' },
+  { stars: 12, label: 'Expert Baker', icon: '🏆' },
+  { stars: 16, label: 'Bake Master', icon: '👑' },
+]
+
 function rankFor(stars) {
-  if (stars >= levels.length) return { label: 'Bake Master', icon: '👑' }
-  if (stars >= 12) return { label: 'Expert Baker', icon: '🏆' }
-  if (stars >= 8) return { label: 'Skilled Baker', icon: '🥖' }
-  if (stars >= 4) return { label: 'Apprentice Baker', icon: '🧁' }
-  if (stars >= 1) return { label: 'Junior Baker', icon: '🥄' }
-  return { label: 'Kitchen Newbie', icon: '🌱' }
+  return [...RANKS].reverse().find((r) => stars >= r.stars) || RANKS[0]
+}
+
+// Daily visit streak — bumps when you open the app on consecutive days.
+function useStreak() {
+  const [streak, setStreak] = useState(0)
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('bm-streak')
+      const today = new Date().toDateString()
+      const yesterday = new Date(Date.now() - 864e5).toDateString()
+      const rec = raw ? JSON.parse(raw) : null
+      const next = rec?.last === today ? rec.count : rec?.last === yesterday ? rec.count + 1 : 1
+      localStorage.setItem('bm-streak', JSON.stringify({ last: today, count: next }))
+      setStreak(next)
+    } catch {
+      setStreak(0)
+    }
+  }, [])
+  return streak
 }
 
 export default function Home() {
@@ -26,6 +51,11 @@ export default function Home() {
   const { user } = useAuth()
   const next = levels.find((l) => !levelResults[l.id]?.passed)
   const rank = rankFor(stars)
+  const nextRank = RANKS.find((r) => stars < r.stars) || null
+  const tierPct = nextRank
+    ? Math.round(((stars - rank.stars) / (nextRank.stars - rank.stars)) * 100)
+    : 100
+  const streak = useStreak()
   const pct = Math.round((stars / levels.length) * 100)
 
   return (
@@ -47,7 +77,10 @@ export default function Home() {
             <p className="store-sub">
               Study the recipes, beat the challenges, earn your Master badges.
             </p>
-            <span className="rank-plaque">{rank.icon} {rank.label}</span>
+            <div className="hero-meta">
+              <span className="rank-plaque">{rank.icon} {rank.label}</span>
+              {streak > 0 && <span className="streak-chip">🔥 {streak}-day streak</span>}
+            </div>
             <div className="hero-progress">
               <div className="hero-progress-track">
                 <div className="hero-progress-fill" style={{ width: `${pct}%` }} />
@@ -115,20 +148,25 @@ export default function Home() {
         ))}
       </nav>
 
-      {/* ---------- the bake tray: 16 muffin cups, one row per product ---------- */}
-      <section className="tray-sec">
+      {/* ---------- display case: each product card holds its own bake tray ---------- */}
+      <section className="case-sec">
         <div className="sec-head">
-          <h2>Your bake tray</h2>
-          <span className="sec-note">Pass a level to fill the cup</span>
+          <h2><Icon name="trophy" size={18} /> Display case</h2>
+          <span className="sec-note">Pass a level to fill the cup — fill all 4 to master the product</span>
         </div>
-        <div className="tray-grid">
+        <div className="case-grid">
           {products.map((p) => {
             const productLevels = levels.filter((l) => l.productId === p.id)
+            const done = productLevels.filter((l) => levelResults[l.id]?.passed).length
             const mastered = isProductMastered(p.id, levelResults)
             return (
-              <div key={p.id} className={`tray-card ${mastered ? 'mastered' : ''}`}>
-                <div className="tray-label">
-                  {mastered ? '👑' : p.emoji} {p.name}
+              <div key={p.id} className={`case-card ${mastered ? 'mastered' : ''}`}>
+                <div className="case-head">
+                  <span className="case-emoji">{mastered ? '👑' : p.emoji}</span>
+                  <div className="case-title">
+                    <strong>{p.name}</strong>
+                    <small>{mastered ? p.masterBadge : `${done}/4 levels`}</small>
+                  </div>
                   {mastered && <span className="tray-master">MASTER</span>}
                 </div>
                 <div className="tray">
@@ -148,40 +186,39 @@ export default function Home() {
                     )
                   })}
                 </div>
+                <div className="mini-bar">
+                  <div className={`mini-bar-fill ${mastered ? 'ok' : ''}`} style={{ width: `${(done / 4) * 100}%` }} />
+                </div>
               </div>
             )
           })}
         </div>
       </section>
 
-      {/* ---------- bottom split: display case + chalkboard ---------- */}
+      {/* ---------- bottom split: baker rank + chalkboard ---------- */}
       <div className="dash-cols">
-        <section className="shelf-panel">
-          <div className="sec-head">
-            <h2><Icon name="trophy" size={18} /> Display case</h2>
-            <span className="sec-note">Finish all 4 levels to master a product</span>
+        <div className="rank-track">
+          <div className="rt-now">
+            <span className="rt-icon">{rank.icon}</span>
+            <div>
+              <strong>{rank.label}</strong>
+              <small>Current rank</small>
+            </div>
           </div>
-          <div className="shelf-grid">
-            {products.map((p) => {
-              const done = levels.filter((l) => l.productId === p.id && levelResults[l.id]?.passed).length
-              const mastered = isProductMastered(p.id, levelResults)
-              return (
-                <div key={p.id} className={`shelf-card ${mastered ? 'mastered' : ''}`}>
-                  <span className="shelf-emoji">{mastered ? '👑' : p.emoji}</span>
-                  <div className="shelf-body">
-                    <strong>{p.name}</strong>
-                    <span className="shelf-meta">
-                      {mastered ? p.masterBadge : `${done}/4 levels`}
-                    </span>
-                    <div className="mini-bar">
-                      <div className={`mini-bar-fill ${mastered ? 'ok' : ''}`} style={{ width: `${(done / 4) * 100}%` }} />
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+          <div className="rt-bar-wrap">
+            <div className="rt-bar">
+              <div className="rt-fill" style={{ width: `${tierPct}%` }} />
+            </div>
+            {nextRank ? (
+              <span className="rt-next">
+                Next rank: <b>{nextRank.icon} {nextRank.label}</b> — {nextRank.stars - stars}{' '}
+                star{nextRank.stars - stars === 1 ? '' : 's'} away · {badges.length}/{levels.length} badges
+              </span>
+            ) : (
+              <span className="rt-next">👑 Top rank — you're the Bake Master! · {badges.length}/{levels.length} badges</span>
+            )}
           </div>
-        </section>
+        </div>
 
         <aside className="dash-side">
           <div className="chalk-board">
@@ -192,18 +229,6 @@ export default function Home() {
               <li><b>Pass</b> — score 80%+ to advance</li>
               <li><b>Master</b> — finish all 4 to earn the badge</li>
             </ol>
-          </div>
-          <div className="side-card">
-            <small className="side-label">Badges earned</small>
-            {badges.length ? (
-              <div className="badge-row">
-                {badges.map((b) => (
-                  <span key={b} className="badge-chip" title={b}>{b}</span>
-                ))}
-              </div>
-            ) : (
-              <p className="side-empty">No badges yet — pass a level to earn your first! 🏅</p>
-            )}
           </div>
         </aside>
       </div>
