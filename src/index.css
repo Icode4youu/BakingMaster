@@ -571,6 +571,13 @@ main.bare > * { animation: none; }
   box-shadow: 0 0 0 4px var(--gold), 0 10px 26px rgba(0, 0, 0, 0.3);
   transform: scale(1.03);
 }
+.bake-bowlzone.wobble .bake-bowl { animation: bowlWobble 0.5s ease; }
+@keyframes bowlWobble {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-2.5deg); }
+  55% { transform: rotate(2deg); }
+  80% { transform: rotate(-1deg); }
+}
 .bake-drop-hint {
   position: absolute; top: -12px; right: 0; z-index: 10;
   background: var(--gold); color: var(--cocoa); font-size: 0.66rem; font-weight: 800;
@@ -591,9 +598,35 @@ main.bare > * { animation: none; }
 }
 .bake-batter {
   position: absolute; top: 9px; left: 20px; right: 20px; height: 15px; z-index: 4;
-  border-radius: 50%; transform-origin: center;
-  transition: transform 0.45s ease, background 0.3s;
+  border-radius: 50%; transform: scaleX(var(--fill, 0.3));
+  animation: batterPlop 0.45s ease;
   box-shadow: inset 0 -3px 4px rgba(0, 0, 0, 0.15);
+}
+@keyframes batterPlop {
+  0% { transform: scaleX(var(--fill, 0.3)) scaleY(1); }
+  35% { transform: scaleX(var(--fill, 0.3)) scaleY(1.4); }
+  100% { transform: scaleX(var(--fill, 0.3)) scaleY(1); }
+}
+/* ripple ring + droplets when an item lands */
+.bake-splash {
+  position: absolute; top: 8px; left: 50%; z-index: 6; pointer-events: none;
+  width: 64px; height: 20px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  animation: splashRing 0.5s ease-out forwards;
+}
+@keyframes splashRing {
+  from { transform: translateX(-50%) scale(0.3); opacity: 0.95; }
+  to { transform: translateX(-50%) scale(1.7); opacity: 0; }
+}
+.bake-drop {
+  position: absolute; top: 6px; z-index: 6; pointer-events: none;
+  width: 7px; height: 7px; border-radius: 50%;
+  animation: dropUp 0.5s ease-out forwards;
+}
+@keyframes dropUp {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  60% { transform: translateY(-24px) scale(1); opacity: 1; }
+  100% { transform: translateY(-4px) scale(0.4); opacity: 0; }
 }
 .bake-added { position: absolute; inset: 0 0 45% 0; z-index: 5; pointer-events: none; }
 .bake-chip {
@@ -602,27 +635,31 @@ main.bare > * { animation: none; }
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
 }
 
-.bake-action { margin: 18px 0 12px; font-size: 1rem; }
+.bake-action { margin: 14px 0 0; font-size: 1rem; }
 
-/* cartoon item tiles on the shelf */
-.bake-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+/* cartoon items laid out on the counter */
+.bake-counter-items {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px; margin-top: 20px; width: 100%;
+}
 .bake-item {
   display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 14px 10px; font-family: inherit; font-size: 0.85rem; font-weight: 800;
+  padding: 12px 8px; font-family: inherit; font-size: 0.82rem; font-weight: 800;
   background: #fffdf7; border: 3px solid var(--cocoa); border-radius: 14px;
   box-shadow: 0 4px 0 rgba(53, 37, 26, 0.4);
   cursor: grab; touch-action: none; user-select: none;
-  transition: transform 0.12s, border-color 0.15s, box-shadow 0.12s;
+  transition: transform 0.2s, border-color 0.15s, box-shadow 0.12s, opacity 0.25s;
 }
 .bake-item:nth-child(odd) { transform: rotate(-1.2deg); }
 .bake-item:nth-child(even) { transform: rotate(1.1deg); }
 .bake-item:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 7px 0 rgba(53, 37, 26, 0.4); }
 .bake-item:active { cursor: grabbing; }
 .bake-item.dragging { opacity: 0.3; }
+.bake-item.used { transform: scale(0.55); opacity: 0; pointer-events: none; }
 .bake-item.shake { animation: bakeShake 0.45s ease; border-color: var(--accent); background: var(--red-soft); }
-.bicon { font-size: 2.1rem; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12)); }
+.bicon { font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12)); }
 
-/* dragged ghost + flying chip */
+/* dragged ghost + tossed item */
 .bake-ghost {
   position: fixed; z-index: 300; pointer-events: none;
   transform: translate(-50%, -55%) scale(1.05) rotate(-2deg);
@@ -630,10 +667,25 @@ main.bare > * { animation: none; }
   padding: 10px 16px; font-weight: 800; font-size: 0.9rem;
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
 }
-.bake-fly {
-  position: fixed; z-index: 300; pointer-events: none; font-size: 2.2rem;
-  transition: left 0.45s ease-in, top 0.45s ease-in, transform 0.45s ease-in, opacity 0.45s;
+.bake-toss {
+  position: fixed; z-index: 300; pointer-events: none; font-size: 2.3rem;
+  left: var(--fx); top: var(--fy); transform: translate(-50%, -50%);
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  animation: bakeToss 0.55s cubic-bezier(0.3, 0.55, 0.55, 1) forwards;
+}
+@keyframes bakeToss {
+  0% {
+    left: var(--fx); top: var(--fy); opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  40% {
+    top: var(--apex);
+    transform: translate(-50%, -50%) scale(0.9) rotate(-14deg);
+  }
+  100% {
+    left: var(--tx); top: var(--ty); opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.35) rotate(18deg);
+  }
 }
 
 @keyframes bakeShake {
@@ -645,10 +697,10 @@ main.bare > * { animation: none; }
 }
 @media (max-width: 720px) {
   .bake-sim { padding: 18px; }
-  .bake-shelf { grid-template-columns: repeat(3, 1fr); }
+  .bake-counter-items { grid-template-columns: repeat(4, 1fr); }
 }
 @media (max-width: 420px) {
-  .bake-shelf { grid-template-columns: repeat(2, 1fr); }
+  .bake-counter-items { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* timer */

@@ -21,21 +21,17 @@ function shuffle(arr) {
   return a
 }
 
-// The item that animates flying from the shelf into the bowl.
-function FlyChip({ opt, from, to }) {
-  const [go, setGo] = useState(false)
-  useEffect(() => {
-    const r = requestAnimationFrame(() => setGo(true))
-    return () => cancelAnimationFrame(r)
-  }, [])
+// An item tossed into the bowl — arcs through the air, then plops in.
+function TossChip({ opt, from, to }) {
   return (
     <span
-      className="bake-fly"
+      className="bake-toss"
       style={{
-        left: go ? to.x : from.x,
-        top: go ? to.y : from.y,
-        transform: `translate(-50%, -50%) scale(${go ? 0.3 : 1})`,
-        opacity: go ? 0.4 : 1,
+        '--fx': `${from.x}px`,
+        '--fy': `${from.y}px`,
+        '--tx': `${to.x}px`,
+        '--ty': `${to.y}px`,
+        '--apex': `${Math.min(from.y, to.y) - 90}px`,
       }}
     >
       {opt.icon}
@@ -43,47 +39,56 @@ function FlyChip({ opt, from, to }) {
   )
 }
 
-// BAKE-ING! final game: perform the recipe for real — drag (or tap) the
-// correct tool/ingredient into the bowl for every step, in order.
+// BAKE-ING! final game: the counter holds every tool & ingredient — drag
+// (or tap) them into the bowl in correct recipe order. Wrong picks bounce.
 export default function BakeSim({ level, onFinish }) {
   const steps = level.sim
-  const [idx, setIdx] = useState(0)
+  const [idx, setIdx] = useState(0) // next expected step
   const [mistakes, setMistakes] = useState(0)
-  const [added, setAdded] = useState([])
+  const [added, setAdded] = useState([]) // items in the bowl
   const [finished, setFinished] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
   const [shake, setShake] = useState(null)
-  const [drag, setDrag] = useState(null) // { opt, x, y, sx, sy }
+  const [wobble, setWobble] = useState(false)
+  const [drag, setDrag] = useState(null)
   const [zoneHot, setZoneHot] = useState(false)
-  const [fly, setFly] = useState(null)
+  const [toss, setToss] = useState(null)
   const bowlRef = useRef(null)
   const busy = useRef(false)
 
-  const step = steps[Math.min(idx, steps.length - 1)]
-  const options = useMemo(
-    () => shuffle([step.item, ...step.decoys]),
+  // Everything on the counter: the real sequence items + impostors.
+  const items = useMemo(
+    () =>
+      shuffle([
+        ...steps.map((s, i) => ({ ...s.item, stepIdx: i })),
+        ...(level.simExtras || []).map((e) => ({ ...e, stepIdx: -1 })),
+      ]),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [idx]
+    [level]
   )
+
+  const step = steps[Math.min(idx, steps.length - 1)]
   const batter = BATTER[level.productId] || BATTER['soft-roll']
 
-  function attempt(opt, rect) {
+  function attempt(opt, pos) {
     if (finished || busy.current) return
-    if (opt.label === step.item.label) {
-      // Send the item flying into the bowl, then advance the step.
+    if (opt.stepIdx === idx) {
+      // Toss it into the bowl in an arc, then land with a splash.
       busy.current = true
       const bowl = bowlRef.current?.getBoundingClientRect()
-      setFly({
+      setToss({
         opt,
-        from: { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 },
+        from: pos,
         to: bowl
-          ? { x: bowl.left + bowl.width / 2, y: bowl.top + 30 }
-          : { x: rect.left, y: rect.top - 60 },
+          ? { x: bowl.left + bowl.width / 2, y: bowl.top + 34 }
+          : { x: pos.x, y: pos.y - 80 },
       })
       setTimeout(() => {
         sfx.pop()
         setAdded((a) => [...a, step.item])
-        setFly(null)
+        setToss(null)
+        setWobble(true)
+        setTimeout(() => setWobble(false), 500)
         busy.current = false
         if (idx + 1 === steps.length) {
           setFinished(true)
@@ -91,7 +96,7 @@ export default function BakeSim({ level, onFinish }) {
         } else {
           setIdx((i) => i + 1)
         }
-      }, 460)
+      }, 560)
     } else {
       sfx.buzz()
       setMistakes((m) => m + 1)
@@ -119,7 +124,7 @@ export default function BakeSim({ level, onFinish }) {
     const onUp = (e) => {
       const over = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.bake-station')
       const tap = Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 12
-      if (over || tap) attempt(drag.opt, { left: e.clientX, top: e.clientY, width: 0, height: 0 })
+      if (over || tap) attempt(drag.opt, { x: e.clientX, y: e.clientY })
       setDrag(null)
       setZoneHot(false)
     }
@@ -154,15 +159,38 @@ export default function BakeSim({ level, onFinish }) {
       <div className="bake-scene">
         <div className="bake-wall" aria-hidden="true" />
         <div className="bake-counter">
-          <div ref={bowlRef} className={`bake-bowlzone bake-station ${zoneHot ? 'over' : ''}`}>
+          <div
+            ref={bowlRef}
+            className={`bake-bowlzone bake-station ${zoneHot ? 'over' : ''} ${wobble ? 'wobble' : ''}`}
+          >
             <span className="bake-drop-hint">{zoneHot ? 'Release to add!' : 'Drop items here'}</span>
             <div className="bake-bowl">
               <div
+                key={added.length}
                 className="bake-batter"
-                style={{ background: batter, transform: `scaleX(${0.3 + (added.length / steps.length) * 0.7})` }}
+                style={{
+                  background: batter,
+                  '--fill': 0.3 + (added.length / steps.length) * 0.7,
+                }}
               />
               <div className="bake-bowl-body" />
               <div className="bake-bowl-rim" />
+              {added.length > 0 && (
+                <>
+                  <span key={`s${added.length}`} className="bake-splash" />
+                  {[0, 1, 2].map((k) => (
+                    <span
+                      key={`d${added.length}-${k}`}
+                      className="bake-drop"
+                      style={{
+                        left: `${36 + k * 14}%`,
+                        background: batter,
+                        animationDelay: `${k * 50}ms`,
+                      }}
+                    />
+                  ))}
+                </>
+              )}
               <div className="bake-added">
                 {added.map((it, i) => (
                   <span
@@ -177,30 +205,34 @@ export default function BakeSim({ level, onFinish }) {
               </div>
             </div>
           </div>
+
+          {!finished && (
+            <div className="bake-counter-items">
+              {items.map((opt) => {
+                const used = opt.stepIdx >= 0 && opt.stepIdx < idx
+                return (
+                  <button
+                    key={opt.label}
+                    type="button"
+                    className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
+                      drag?.opt.label === opt.label ? 'dragging' : ''
+                    }`}
+                    onPointerDown={(e) => startDrag(e, opt)}
+                  >
+                    <span className="bicon">{opt.icon}</span>
+                    <span>{opt.label}</span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
         </div>
       </div>
 
       {!finished && (
-        <>
-          <p className="bake-action">
-            <strong>Step {idx + 1}:</strong> {step.action}
-          </p>
-          <div className="bake-shelf">
-            {options.map((opt) => (
-              <button
-                key={opt.label}
-                type="button"
-                className={`bake-item ${shake === opt.label ? 'shake' : ''} ${
-                  drag?.opt.label === opt.label ? 'dragging' : ''
-                }`}
-                onPointerDown={(e) => startDrag(e, opt)}
-              >
-                <span className="bicon">{opt.icon}</span>
-                <span>{opt.label}</span>
-              </button>
-            ))}
-          </div>
-        </>
+        <p className="bake-action">
+          <strong>Next:</strong> {step.action}
+        </p>
       )}
 
       {finished && (
@@ -228,7 +260,7 @@ export default function BakeSim({ level, onFinish }) {
           {drag.opt.icon} {drag.opt.label}
         </div>
       )}
-      {fly && <FlyChip opt={fly.opt} from={fly.from} to={fly.to} />}
+      {toss && <TossChip opt={toss.opt} from={toss.from} to={toss.to} />}
     </div>
   )
 }

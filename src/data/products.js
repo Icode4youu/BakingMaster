@@ -45,6 +45,13 @@ export const products = [
       { action: 'Give the doubled buns a shiny glaze before baking.', item: { icon: '🖌️', label: 'Brush egg white' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
       { action: 'Finish the bake — at least 25 minutes of heat.', item: { icon: '🔥', label: 'Oven' }, decoys: [{ icon: '❄️', label: 'Fridge' }, { icon: '🥣', label: 'Bowl' }] },
     ],
+    // Extra impostor items mixed onto the counter in the bake sim.
+    simExtras: [
+      { icon: '🍶', label: 'Vinegar' },
+      { icon: '🍅', label: 'Ketchup' },
+      { icon: '🧊', label: 'Ice cubes' },
+      { icon: '🧀', label: 'Cheese' },
+    ],
     quiz: [
       {
         prompt: 'How much bread flour is needed for the soft roll?',
@@ -127,6 +134,12 @@ export const products = [
       { action: 'Portion the dough onto the lined baking sheet.', item: { icon: '🥄', label: 'Tablespoon scoop' }, decoys: [{ icon: '⚖️', label: 'Scale' }, { icon: '👐', label: 'Bare hands' }] },
       { action: 'Bake until the edges turn golden.', item: { icon: '⏲️', label: '10–12 min' }, decoys: [{ icon: '⏲️', label: '30 min' }, { icon: '❄️', label: 'Chill' }] },
       { action: 'Let them set briefly, then move them to finish cooling.', item: { icon: '🌬️', label: 'Wire rack' }, decoys: [{ icon: '🍽️', label: 'Serving plate' }, { icon: '🔥', label: 'Back in oven' }] },
+    ],
+    simExtras: [
+      { icon: '🧀', label: 'Cream cheese' },
+      { icon: '🍶', label: 'Fish sauce' },
+      { icon: '🌽', label: 'Corn syrup' },
+      { icon: '🫙', label: 'Yeast' },
     ],
     quiz: [
       {
@@ -221,6 +234,12 @@ export const products = [
       { action: 'Unroll the cooled cake and spread the filling evenly.', item: { icon: '🍓', label: 'Jam or cream' }, decoys: [{ icon: '🍫', label: 'Cocoa' }, { icon: '🧈', label: 'Butter' }] },
       { action: 'Re-roll without the towel, then let it set before slicing.', item: { icon: '❄️', label: 'Chill' }, decoys: [{ icon: '🔥', label: 'Bake again' }, { icon: '🥣', label: 'Mix again' }] },
     ],
+    simExtras: [
+      { icon: '🍞', label: 'Bread flour' },
+      { icon: '🧈', label: 'Butter' },
+      { icon: '🍶', label: 'Vinegar' },
+      { icon: '🥛', label: 'Evap milk' },
+    ],
     quiz: [
       {
         prompt: 'What gives a Swiss roll sponge most of its rise?',
@@ -307,6 +326,12 @@ export const products = [
       { action: 'Bake until a toothpick comes out clean.', item: { icon: '⏲️', label: '30–35 min' }, decoys: [{ icon: '⏲️', label: '12 min' }, { icon: '⏲️', label: '1 hour' }] },
       { action: 'Rest in the pans briefly, then move to the rack.', item: { icon: '🌬️', label: 'Wire rack' }, decoys: [{ icon: '❄️', label: 'Freezer' }, { icon: '🍽️', label: 'Plate' }] },
       { action: 'Finish the cake — only once it has cooled completely.', item: { icon: '🍫', label: 'Frost & dust' }, decoys: [{ icon: '🔥', label: 'Torch it' }, { icon: '🥛', label: 'Pour milk' }] },
+    ],
+    simExtras: [
+      { icon: '🧈', label: 'Butter' },
+      { icon: '🍬', label: 'Brown sugar' },
+      { icon: '🧀', label: 'Cream cheese' },
+      { icon: '🫙', label: 'Yeast' },
     ],
     quiz: [
       {

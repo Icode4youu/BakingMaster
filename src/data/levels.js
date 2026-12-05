@@ -116,6 +116,7 @@ function buildLevels() {
         level.steps = p.steps
       } else if (meta.type === 'final') {
         level.sim = p.sim
+        level.simExtras = p.simExtras || []
         level.parts = [
           { label: 'Part A – Multiple Choice', kind: 'mcq', items: p.quiz },
           orderPart(p),
