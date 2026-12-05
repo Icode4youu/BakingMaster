@@ -131,8 +131,8 @@ export const products = [
     sim: [
       { action: 'Set the oven to the right baking temperature.', item: { icon: '🔥', label: '175°C' }, decoys: [{ icon: '🌡️', label: '150°C' }, { icon: '🔥', label: '220°C' }] },
       { action: 'Beat the fat and sugar together until light and fluffy.', item: { icon: '🧈', label: 'Butter & sugar' }, decoys: [{ icon: '🥚', label: 'Egg' }, { icon: '🍫', label: 'Choc chips' }] },
-      { action: 'Beat in the binder and the flavoring.', item: { icon: '🥚', img: '/items/eggs.png', label: 'Egg & vanilla' }, decoys: [{ icon: '🥛', label: 'Milk' }, { icon: '🧂', label: 'Salt' }] },
-      { action: 'Whisk the dry ingredients in a separate bowl.', item: { icon: '🌾', img: '/items/salt.png', label: 'Flour, soda & salt' }, decoys: [{ icon: '🍬', label: 'Brown sugar' }, { icon: '🍫', label: 'Choc chips' }] },
+      { action: 'Beat in the binder and the flavoring.', item: { icon: '🥚', label: 'Egg & vanilla' }, decoys: [{ icon: '🥛', label: 'Milk' }, { icon: '🧂', label: 'Salt' }] },
+      { action: 'Whisk the dry ingredients in a separate bowl.', item: { icon: '🌾', label: 'Flour, soda & salt' }, decoys: [{ icon: '🍬', label: 'Brown sugar' }, { icon: '🍫', label: 'Choc chips' }] },
       { action: 'Combine wet and dry — stop as soon as it comes together.', item: { icon: '🥄', label: 'Gentle mix' }, decoys: [{ icon: '🌀', label: 'Mixer on high' }, { icon: '👐', label: 'Knead hard' }] },
       { action: 'Fold in the sweet mix-in last.', item: { icon: '🍫', label: 'Chocolate chips' }, decoys: [{ icon: '🌾', label: 'More flour' }, { icon: '🧈', label: 'More butter' }] },
       { action: 'Portion the dough onto the lined baking sheet.', item: { icon: '🥄', label: 'Tablespoon scoop' }, decoys: [{ icon: '⚖️', label: 'Scale' }, { icon: '👐', label: 'Bare hands' }] },
@@ -229,7 +229,7 @@ export const products = [
     distractors: ['Butter', 'Evaporated milk', 'Bread flour', 'Baking soda', 'Cornstarch', 'Condensed milk'],
     sim: [
       { action: 'Heat the oven for the thin sponge.', item: { icon: '🔥', label: '180°C' }, decoys: [{ icon: '🔥', label: '175°C' }, { icon: '🌡️', label: '150°C' }] },
-      { action: 'Whip eggs and sugar until thick, pale, and tripled (ribbon stage).', item: { icon: '🥚', img: '/items/eggs.png', label: 'Eggs & sugar' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
+      { action: 'Whip eggs and sugar until thick, pale, and tripled (ribbon stage).', item: { icon: '🥚', label: 'Eggs & sugar' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
       { action: 'Sift the dry ingredients and fold them in gently.', item: { icon: '🍰', label: 'Cake flour' }, decoys: [{ icon: '🍞', label: 'Bread flour' }, { icon: '🌽', label: 'Cornstarch' }] },
       { action: 'Spread the batter evenly in the lined pan.', item: { icon: '🍳', label: 'Jelly roll pan' }, decoys: [{ icon: '🧁', label: 'Cupcake tin' }, { icon: '🥣', label: 'Bowl' }] },
       { action: 'Bake the thin sponge — it cooks fast.', item: { icon: '⏲️', label: '10–12 min' }, decoys: [{ icon: '⏲️', label: '40 min' }, { icon: '⏲️', label: '25 min' }] },
@@ -324,7 +324,7 @@ export const products = [
     sim: [
       { action: 'Heat the oven for the cake layers.', item: { icon: '🔥', label: '175°C' }, decoys: [{ icon: '🔥', label: '200°C' }, { icon: '🌡️', label: '150°C' }] },
       { action: 'Sift all the dry ingredients together.', item: { icon: '🍫', label: 'Cocoa & dry mix' }, decoys: [{ icon: '🥚', label: 'Eggs' }, { icon: '🥛', label: 'Milk' }] },
-      { action: 'Add the wet ingredients and beat until the batter is smooth.', item: { icon: '🫗', img: '/items/eggs.png', label: 'Oil & eggs' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🍶', label: 'Vinegar' }] },
+      { action: 'Add the wet ingredients and beat until the batter is smooth.', item: { icon: '🫗', label: 'Oil & eggs' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🍶', label: 'Vinegar' }] },
       { action: 'Stir in the secret ingredient that keeps the cake moist.', item: { icon: '💧', label: 'Hot water' }, decoys: [{ icon: '🧊', label: 'Ice water' }, { icon: '🥛', label: 'Cold milk' }] },
       { action: 'Divide the thin batter into the prepared pans.', item: { icon: '🍳', label: 'Two cake pans' }, decoys: [{ icon: '🥣', label: 'One bowl' }, { icon: '🧁', label: 'Cupcake tin' }] },
       { action: 'Bake until a toothpick comes out clean.', item: { icon: '⏲️', label: '30–35 min' }, decoys: [{ icon: '⏲️', label: '12 min' }, { icon: '⏲️', label: '1 hour' }] },

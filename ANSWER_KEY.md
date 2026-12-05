@@ -7,24 +7,9 @@ letter shown matches the letter displayed in the game's dropdown.
 
 ## 🍞 SOFT ROLL
 
-### Level 1 — LIST-ING! (bake simulation)
-Drop items into the bowl in this order:
-1. **Bread flour** (sift base, make a well)
-2. **Yeast** (one side of the flour)
-3. **White sugar** (beside the yeast)
-4. **Salt** (opposite side — away from yeast!)
-5. **Eggs** (into the well)
-6. **Evaporated milk** (start mixing)
-7. **Butter** (a little at a time)
-8. **Knead by hand** (smooth & elastic)
-9. **Cover & proof** (1 hr / doubled)
-10. **Punch down** (second knead)
-11. **Kitchen scale** (50 g per bun)
-12. **Greased sheet** (transfer buns)
-13. **Brush egg white** (glaze)
-14. **Oven** (bake ≥ 25 min)
-
-**Impostors on the counter:** Vinegar, Ketchup, Ice cubes, Cheese
+### Level 1 — LIST-ING!
+**Tap these (7):** Bread flour · White sugar · Yeast · Salt · Eggs · Evaporated milk · Butter
+**Impostors (do NOT tap):** Vinegar, Soy sauce, Chili flakes, Oatmeal, Ketchup, Mayonnaise
 
 ### Level 2 — WIEGH-ING!
 | Ingredient | Amount | Key |
@@ -49,36 +34,32 @@ Drop items into the bowl in this order:
 9. When doubled, brush with egg white
 10. Bake for at least 25 minutes
 
-### Level 4 — BAKE-ING!
-**Part A — Multiple Choice**
-1. How much bread flour? → **625 g**
-2. Why are yeast and salt on opposite sides? → **Salt can weaken yeast activity if it touches it directly**
-3. How long to proof? → **1 hour or until doubled**
-4. Dough per bun? → **50 g**
-5. Brushed on buns before baking? → **Egg white**
-6. Baking time? → **At least 25 minutes**
+### Level 4 — BAKE-ING! (bake simulation)
+Drop items into the bowl in this order:
+1. **Bread flour** (sift base, make a well)
+2. **Yeast** (one side of the flour)
+3. **White sugar** (beside the yeast)
+4. **Salt** (opposite side — away from yeast!)
+5. **Eggs** (into the well)
+6. **Evaporated milk** (start mixing)
+7. **Butter** (a little at a time)
+8. **Knead by hand** (smooth & elastic)
+9. **Cover & proof** (1 hr / doubled)
+10. **Punch down** (second knead)
+11. **Kitchen scale** (50 g per bun)
+12. **Greased sheet** (transfer buns)
+13. **Brush egg white** (glaze)
+14. **Oven** (bake ≥ 25 min)
 
-**Part B — Procedure order:** Knead until smooth & elastic → Transfer to bowl, cover & proof 1 hr → Punch down & knead briefly → Measure 50 g per bun
-
-**Part C — Fill in the blank:** What is brushed on the buns before baking? → **Egg white** (also accepted: egg whites, eggwhite, beaten egg white)
+**Impostors on the counter:** Vinegar, Ketchup, Ice cubes, Cheese
 
 ---
 
 ## 🍪 COOKIE
 
-### Level 5 — LIST-ING! (bake simulation)
-Drop items into the bowl in this order:
-1. **175°C** (oven temp)
-2. **Butter & sugar** (cream)
-3. **Egg & vanilla** (beat in)
-4. **Flour, soda & salt** (dry mix)
-5. **Gentle mix** (don't overmix!)
-6. **Chocolate chips** (fold in last)
-7. **Tablespoon scoop** (portion)
-8. **10–12 min** (bake until golden)
-9. **Wire rack** (finish cooling)
-
-**Impostors on the counter:** Cream cheese, Fish sauce, Corn syrup, Yeast
+### Level 5 — LIST-ING!
+**Tap these (8):** All-purpose flour · Butter · Brown sugar · Egg · Vanilla extract · Baking soda · Salt · Chocolate chips
+**Impostors (do NOT tap):** Yeast, Fish sauce, Cocoa powder, Rice vinegar, Corn syrup, Gelatin
 
 ### Level 6 — WIEGH-ING!
 | Ingredient | Amount | Key |
@@ -120,19 +101,9 @@ Drop items into the bowl in this order:
 
 ## 🍰 SWISS ROLL
 
-### Level 9 — LIST-ING! (bake simulation)
-Drop items into the bowl in this order:
-1. **180°C** (oven temp)
-2. **Eggs & sugar** (ribbon stage)
-3. **Cake flour** (fold gently — not bread flour!)
-4. **Jelly roll pan** (spread batter)
-5. **10–12 min** (thin sponge bakes fast)
-6. **Powdered sugar** (dust towel)
-7. **Kitchen towel** (roll while warm)
-8. **Jam or cream** (spread filling)
-9. **Chill** (set before slicing)
-
-**Impostors on the counter:** Bread flour, Butter, Vinegar, Evap milk
+### Level 9 — LIST-ING!
+**Tap these (8):** Eggs · White sugar · Cake flour · Baking powder · Salt · Vanilla extract · Powdered sugar · Jam or cream filling
+**Impostors (do NOT tap):** Butter, Evaporated milk, Bread flour, Baking soda, Cornstarch, Condensed milk
 
 ### Level 10 — WIEGH-ING!
 | Ingredient | Amount | Key |
@@ -174,18 +145,9 @@ Drop items into the bowl in this order:
 
 ## 🍫 MOIST CHOCOLATE CAKE
 
-### Level 13 — LIST-ING! (bake simulation)
-Drop items into the bowl in this order:
-1. **175°C** (oven temp)
-2. **Cocoa & dry mix** (sift dry)
-3. **Oil & eggs** (wet mix — not butter!)
-4. **Hot water** (the moisture secret)
-5. **Two cake pans** (divide batter)
-6. **30–35 min** (toothpick clean)
-7. **Wire rack** (cool out of pan)
-8. **Frost & dust** (only when cool)
-
-**Impostors on the counter:** Butter, Brown sugar, Cream cheese, Yeast
+### Level 13 — LIST-ING!
+**Tap these (9):** All-purpose flour · White sugar · Cocoa powder · Baking soda · Baking powder · Eggs · Fresh milk · Vegetable oil · Hot water
+**Impostors (do NOT tap):** Butter, Yeast, Brown sugar, Cream cheese, Condensed milk, Cornstarch
 
 ### Level 14 — WIEGH-ING!
 | Ingredient | Amount | Key |
@@ -225,5 +187,5 @@ Drop items into the bowl in this order:
 
 ---
 
-*Note: Need 80% or higher to pass each level. In the LIST-ING! bake sim,
-each wrong item dropped on the workbench counts as a slip.*
+*Note: Need 80% or higher to pass each level. In the Soft Roll BAKE-ING!
+simulation, each wrong item dropped on the workbench counts as a slip.*

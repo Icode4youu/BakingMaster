@@ -54,10 +54,10 @@ const TEXT_ITEMS = {
 
 const LEVEL_META = [
   {
-    type: 'sim',
+    type: 'picklist',
     title: 'LIST-ING!',
     badge: 'Ingredient Lister',
-    description: 'Drag the right tool or ingredient into the bowl — in recipe order!',
+    description: 'Tap every ingredient in the recipe — but watch out for impostors!',
   },
   {
     type: 'match',
@@ -95,10 +95,7 @@ function buildLevels() {
         description: meta.description,
         pointsPerCorrect: 10,
       }
-      if (meta.type === 'sim') {
-        level.sim = p.sim
-        level.simExtras = p.simExtras || []
-      } else if (meta.type === 'picklist') {
+      if (meta.type === 'picklist') {
         level.required = p.ingredients.map((i) => i.name)
         level.distractors = p.distractors
       } else if (meta.type === 'match') {
@@ -118,11 +115,19 @@ function buildLevels() {
       } else if (meta.type === 'sequence') {
         level.steps = p.steps
       } else if (meta.type === 'final') {
-        level.parts = [
-          { label: 'Part A – Multiple Choice', kind: 'mcq', items: p.quiz },
-          orderPart(p),
-          { label: 'Part C – Fill in the Blank', kind: 'wordquest', items: [TEXT_ITEMS[p.id]] },
-        ]
+        // Soft Roll's final level is the interactive bake simulation;
+        // the other products keep the mixed quiz finale.
+        if (p.id === 'soft-roll') {
+          level.type = 'sim'
+          level.sim = p.sim
+          level.simExtras = p.simExtras || []
+        } else {
+          level.parts = [
+            { label: 'Part A – Multiple Choice', kind: 'mcq', items: p.quiz },
+            orderPart(p),
+            { label: 'Part C – Fill in the Blank', kind: 'wordquest', items: [TEXT_ITEMS[p.id]] },
+          ]
+        }
       }
       out.push(level)
     })
