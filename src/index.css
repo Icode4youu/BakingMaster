@@ -1547,3 +1547,130 @@ body { overscroll-behavior-y: none; }
   background: rgba(170, 148, 118, 0.55);
   animation: steamUp 1.9s ease-in-out infinite;
 }
+
+/* ---------- dashboard v2: bakeshop storefront ---------- */
+.store-hero { border: 3px solid var(--cocoa); border-radius: 18px; overflow: hidden; margin-top: 6px; }
+/* scalloped awning — alternating rust & cream bumps */
+.store-awning {
+  height: 24px;
+  background-image:
+    radial-gradient(circle 19px at 18px -4px, #b8542e 0 19px, transparent 19.5px),
+    radial-gradient(circle 19px at 54px -4px, #f3e6cd 0 19px, transparent 19.5px);
+  background-size: 72px 24px; background-repeat: repeat-x;
+  background-color: #35251a;
+}
+.store-sign {
+  display: flex; gap: 28px; align-items: flex-start; justify-content: space-between;
+  padding: 24px clamp(20px, 3.5vw, 44px) 30px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 3px, transparent 3px 90px),
+    linear-gradient(#4a3121, #35251a);
+  color: #f3e6cd;
+}
+.store-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; color: #d9a03f; }
+.store-main h1 {
+  font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  margin: 6px 0 8px; color: #fffdf7;
+}
+.store-sub { color: #cfb898; margin: 0 0 14px; max-width: 540px; }
+/* wooden rank plaque */
+.rank-plaque {
+  display: inline-block; background: linear-gradient(#6e4526, #573217);
+  border: 2px solid #8a6134; border-radius: 8px; padding: 6px 16px;
+  font-weight: 800; color: #f3e6cd; margin-bottom: 14px;
+  box-shadow: 0 3px 0 #2a1a0e, inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.store-hero .hero-progress-track { background: rgba(255, 255, 255, 0.15); }
+.store-hero .hero-progress-label { color: #cfb898; }
+/* pinned "today's special" ticket */
+.special-tag {
+  position: relative; flex: 0 0 268px;
+  background: #f7ecd9; color: var(--ink);
+  border: 2px dashed #b8542e; border-radius: 10px;
+  padding: 16px 16px 14px; transform: rotate(1.6deg);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+}
+.special-tag::before {
+  content: ''; position: absolute; top: -13px; left: 50%;
+  width: 2px; height: 13px; background: #cfb898;
+}
+.special-tag .special-pin { position: absolute; top: -18px; left: calc(50% - 9px); font-size: 1rem; }
+.special-tag small {
+  display: block; font-size: 0.62rem; letter-spacing: 0.14em;
+  font-weight: 800; color: #b8542e; margin-bottom: 6px;
+}
+.special-tag strong { display: block; font-size: 0.95rem; }
+.special-tag p { font-size: 0.8rem; color: var(--ink-2); margin: 6px 0 10px; }
+
+/* hanging price-tag stats */
+.tag-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; justify-content: center; }
+.price-tag {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  background: #f7ecd9; border: 2px solid var(--cocoa); color: var(--ink);
+  padding: 8px 20px 8px 28px; font-size: 0.85rem; font-weight: 700;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+}
+.price-tag::before {
+  content: ''; position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--cocoa);
+}
+.price-tag b { font-family: 'Fraunces', serif; font-size: 1.05rem; color: var(--accent); }
+.price-tag:nth-child(odd) { transform: rotate(-1.4deg); }
+.price-tag:nth-child(even) { transform: rotate(1.2deg); }
+
+/* the bake tray — 16 muffin cups */
+.tray-sec { margin-top: 22px; }
+.tray-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px; margin-top: 12px;
+}
+.tray-card {
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: 12px; padding: 12px 14px;
+}
+.tray-card.mastered { border-color: var(--gold); background: #fbf3df; }
+.tray-label { display: flex; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 10px; }
+.tray-master {
+  margin-left: auto; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em;
+  color: #8a6134; background: var(--gold); padding: 2px 8px; border-radius: 4px;
+}
+/* metal muffin pan */
+.tray {
+  display: flex; gap: 10px; justify-content: space-around;
+  background: linear-gradient(#cf9e63, #a5773f);
+  border: 3px solid #7c5628; border-radius: 12px; padding: 11px 8px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.cup {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #7c5628, #5d3e18 72%);
+  box-shadow: inset 0 4px 7px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; font-weight: 800; color: #e8d5ae; text-decoration: none;
+}
+.cup.done {
+  background: radial-gradient(circle at 50% 40%, #9a6c36, #7c5628 72%);
+  font-size: 1.55rem; padding-bottom: 4px;
+}
+.cup.open { box-shadow: inset 0 4px 7px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--gold); color: #fff; }
+.cup.locked { opacity: 0.55; font-size: 0.8rem; }
+
+/* chalkboard side panel */
+.chalk-board {
+  background: linear-gradient(#41544a, #33443a);
+  border: 6px solid #8a6134; border-radius: 14px; padding: 14px 18px;
+  color: #eaf2e4;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(53, 37, 26, 0.25);
+}
+.chalk-board .side-label { color: #b9d0bb; letter-spacing: 0.14em; }
+.chalk-steps { margin: 8px 0 0; padding-left: 20px; }
+.chalk-steps li { margin: 6px 0; font-size: 0.88rem; }
+.chalk-steps b { color: #fff; }
+
+@media (max-width: 720px) {
+  .store-sign { flex-direction: column; gap: 18px; }
+  .special-tag { flex: none; width: 100%; transform: rotate(0.8deg); }
+  .price-tag { padding: 7px 16px 7px 24px; font-size: 0.78rem; }
+  .tray-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .cup { width: 38px; height: 38px; }
+}

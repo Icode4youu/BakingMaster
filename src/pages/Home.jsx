@@ -30,57 +30,63 @@ export default function Home() {
 
   return (
     <div className="home">
-      {/* ---------- wide hero: greeting + progress | pinned "up next" ticket ---------- */}
-      <section className="dash-hero">
-        <div className="dh-main">
-          <span className="dh-kicker">🧁 Bake Master</span>
-          <h1>{user ? `Welcome back, ${user.name.split(' ')[0]}!` : 'Become a Bake Master!'}</h1>
-          <p className="dh-sub">Study the recipes, beat the challenges, earn your Master badges.</p>
-          <span className="rank-chip">{rank.icon} {rank.label}</span>
-          <div className="hero-progress">
-            <div className="hero-progress-track">
-              <div className="hero-progress-fill" style={{ width: `${pct}%` }} />
+      {/* ---------- bakeshop storefront: awning + wooden sign + special tag ---------- */}
+      <section className="store-hero">
+        <div className="store-awning" aria-hidden="true" />
+        <div className="store-sign">
+          <div className="store-main">
+            <span className="store-kicker">🧁 BAKE MASTER BAKESHOP</span>
+            <h1>{user ? `Welcome back, ${user.name.split(' ')[0]}!` : 'Become a Bake Master!'}</h1>
+            <p className="store-sub">
+              Study the recipes, beat the challenges, earn your Master badges.
+            </p>
+            <span className="rank-plaque">{rank.icon} {rank.label}</span>
+            <div className="hero-progress">
+              <div className="hero-progress-track">
+                <div className="hero-progress-fill" style={{ width: `${pct}%` }} />
+              </div>
+              <span className="hero-progress-label">{stars}/{levels.length} levels · {pct}%</span>
             </div>
-            <span className="hero-progress-label">{stars}/{levels.length} levels · {pct}%</span>
+            <div className="hero-actions">
+              <a className="btn primary" href={studyDone ? '#/levels' : '#/study'}>
+                {studyDone ? 'Play Whisk Takers 🎮' : 'Start Learning 📖'}
+              </a>
+              <a className="btn ghost" href="#/achievements">🏅 Achievements</a>
+            </div>
           </div>
-          <div className="hero-actions">
-            <a className="btn primary" href={studyDone ? '#/levels' : '#/study'}>
-              {studyDone ? 'Play Whisk Takers 🎮' : 'Start Learning 📖'}
-            </a>
-            <a className="btn ghost" href="#/achievements">🏅 Achievements</a>
-          </div>
-        </div>
 
-        <aside className="dh-next">
-          <span className="dh-next-label">Up next</span>
-          {studyDone && next ? (
-            <>
-              <strong>{next.productEmoji} {next.title}</strong>
-              <p>{next.productName} · {next.description}</p>
-              <a className="btn light small" href={`#/level/${next.id}`}>Play now →</a>
-            </>
-          ) : studyDone && !next ? (
-            <>
-              <strong><Icon name="trophy" size={15} /> All products mastered!</strong>
-              <p>You finished every challenge — check your rewards.</p>
-              <a className="btn light small" href="#/achievements">Achievements →</a>
-            </>
-          ) : (
-            <>
-              <strong><Icon name="study" size={15} /> Knead-to-Know</strong>
-              <p>Finish reading the module to unlock Level 1.</p>
-              <a className="btn light small" href="#/study">Study now →</a>
-            </>
-          )}
-        </aside>
+          <aside className="special-tag">
+            <span className="special-pin">📌</span>
+            <small>TODAY'S SPECIAL</small>
+            {studyDone && next ? (
+              <>
+                <strong>{next.productEmoji} {next.title}</strong>
+                <p>{next.productName} · {next.description}</p>
+                <a className="btn light small" href={`#/level/${next.id}`}>Play now →</a>
+              </>
+            ) : studyDone && !next ? (
+              <>
+                <strong><Icon name="trophy" size={15} /> All products mastered!</strong>
+                <p>You finished every challenge — check your rewards.</p>
+                <a className="btn light small" href="#/achievements">Achievements →</a>
+              </>
+            ) : (
+              <>
+                <strong><Icon name="study" size={15} /> Knead-to-Know</strong>
+                <p>Finish reading the module to unlock Level 1.</p>
+                <a className="btn light small" href="#/study">Study now →</a>
+              </>
+            )}
+          </aside>
+        </div>
       </section>
 
-      {/* ---------- stats ribbon ---------- */}
-      <section className="stat-ribbon">
-        <div className="ribbon-item"><span>{totalPoints}</span><small>Points</small></div>
-        <div className="ribbon-item"><span>{stars}/{levels.length}</span><small>Levels</small></div>
-        <div className="ribbon-item"><span>{badges.length}</span><small>Badges</small></div>
-        <div className="ribbon-item"><span>{perfectBadges.length}</span><small>Perfect</small></div>
+      {/* ---------- hanging price tags ---------- */}
+      <section className="tag-row">
+        <span className="price-tag"><b>{totalPoints}</b> points</span>
+        <span className="price-tag"><b>{stars}/{levels.length}</b> levels</span>
+        <span className="price-tag"><b>{badges.length}</b> badges</span>
+        <span className="price-tag"><b>{perfectBadges.length}</b> perfect</span>
       </section>
 
       {!studyDone && (
@@ -102,23 +108,23 @@ export default function Home() {
         ))}
       </nav>
 
-      {/* ---------- journey: 16 levels grouped by product ---------- */}
-      <section className="journey">
+      {/* ---------- the bake tray: 16 muffin cups, one row per product ---------- */}
+      <section className="tray-sec">
         <div className="sec-head">
-          <h2>Your Whisk Takers journey</h2>
-          <span className="sec-note">Pass a level to open the next</span>
+          <h2>Your bake tray</h2>
+          <span className="sec-note">Pass a level to fill the cup</span>
         </div>
-        <div className="jp-grid">
+        <div className="tray-grid">
           {products.map((p) => {
             const productLevels = levels.filter((l) => l.productId === p.id)
             const mastered = isProductMastered(p.id, levelResults)
             return (
-              <div key={p.id} className={`jp-group ${mastered ? 'mastered' : ''}`}>
-                <div className="jp-head">
-                  <span>{p.emoji}</span> {p.name}
-                  {mastered && <span className="jp-crown">👑</span>}
+              <div key={p.id} className={`tray-card ${mastered ? 'mastered' : ''}`}>
+                <div className="tray-label">
+                  {mastered ? '👑' : p.emoji} {p.name}
+                  {mastered && <span className="tray-master">MASTER</span>}
                 </div>
-                <div className="jp-dots">
+                <div className="tray">
                   {productLevels.map((l) => {
                     const passed = levelResults[l.id]?.passed
                     const unlocked = isLevelUnlocked(l.id)
@@ -127,10 +133,10 @@ export default function Home() {
                       <a
                         key={l.id}
                         href={unlocked ? `#/level/${l.id}` : '#/levels'}
-                        className={`map-dot ${cls}`}
+                        className={`cup ${cls}`}
                         title={`${l.title}${passed ? ' ✓' : unlocked ? '' : ' 🔒'}`}
                       >
-                        {passed ? '✓' : unlocked ? l.num : '🔒'}
+                        {passed ? p.emoji : unlocked ? l.num : '🔒'}
                       </a>
                     )
                   })}
@@ -141,11 +147,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- bottom split: bakery shelf + side notes ---------- */}
+      {/* ---------- bottom split: display case + chalkboard ---------- */}
       <div className="dash-cols">
         <section className="shelf-panel">
           <div className="sec-head">
-            <h2><Icon name="trophy" size={18} /> Bakery shelf</h2>
+            <h2><Icon name="trophy" size={18} /> Display case</h2>
             <span className="sec-note">Finish all 4 levels to master a product</span>
           </div>
           <div className="shelf-grid">
@@ -171,9 +177,9 @@ export default function Home() {
         </section>
 
         <aside className="dash-side">
-          <div className="side-card info">
-            <small className="side-label">How it works</small>
-            <ol className="mini-steps">
+          <div className="chalk-board">
+            <small className="side-label">✏️ How it works</small>
+            <ol className="chalk-steps">
               <li><b>Read</b> — study the recipes</li>
               <li><b>Play</b> — 4 levels per product</li>
               <li><b>Pass</b> — score 80%+ to advance</li>
