@@ -76,10 +76,14 @@ function Header() {
           <div className="user-menu-wrap" ref={menuRef}>
             <button
               className="user-chip"
-              title={user.name || 'Guest'}
+              title={user.email || user.name || 'Guest'}
               onClick={() => setMenuOpen((o) => !o)}
             >
-              <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
+              {user.picture ? (
+                <img src={user.picture} alt="" className="user-avatar" referrerPolicy="no-referrer" />
+              ) : (
+                <span className="user-avatar guest">{user.name?.[0]?.toUpperCase() ?? 'G'}</span>
+              )}
               <span className="user-name">{user.name?.split(' ')[0]}</span>
               <Icon name="arrow" size={12} className={`chev ${menuOpen ? 'up' : ''}`} />
             </button>

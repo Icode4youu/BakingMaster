@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useAuth } from '../context/AuthContext'
+import { supabaseConfigured } from '../config'
 import { levels } from '../data/levels'
 import { products } from '../data/products'
 import ProductArt from '../components/ProductArt'
@@ -31,7 +32,7 @@ const FEATURES = [
 ]
 
 const STEPS = [
-  { n: 1, t: 'Pick your baker name', d: 'No account needed — just type a name and start playing in seconds.' },
+  { n: 1, t: 'Create an account', d: 'Sign in with Google, email, or continue as a guest — it takes seconds.' },
   { n: 2, t: 'Study the module', d: 'Read the Knead-to-Know recipes. It unlocks Level 1 when finished.' },
   { n: 3, t: 'Beat the levels', d: 'Score 80% or more to unlock the next challenge. Retakes are always free!' },
   { n: 4, t: 'Become a Bake Master', d: 'Master all 4 products — Soft Roll, Cookie, Swiss Roll, and Moist Chocolate Cake.' },
@@ -40,9 +41,16 @@ const STEPS = [
 import { useScrollReveal } from '../lib/reveal'
 
 export default function Landing() {
-  const { user, signIn } = useAuth()
+  const { user, signInWithGoogle, signInWithEmail, signUpWithEmail, signInAsGuest } = useAuth()
   const [authOpen, setAuthOpen] = useState(false)
+  const [mode, setMode] = useState('login') // 'login' | 'register'
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [showPass, setShowPass] = useState(false)
+  const [error, setError] = useState(null)
+  const [notice, setNotice] = useState(null)
+  const [busy, setBusy] = useState(false)
   const cardRef = useRef(null)
 
   const openAuth = useCallback(() => setAuthOpen(true), [])
@@ -68,9 +76,21 @@ export default function Landing() {
     return () => window.removeEventListener('keydown', onKey)
   }, [authOpen, closeAuth])
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    signIn(name)
+    setBusy(true)
+    setError(null)
+    setNotice(null)
+    const res =
+      mode === 'login'
+        ? await signInWithEmail(email.trim(), password)
+        : await signUpWithEmail(name.trim(), email.trim(), password)
+    setBusy(false)
+    if (res.error) {
+      setError(res.error)
+    } else if (mode === 'register') {
+      setNotice('Account created! If email confirmation is enabled, check your inbox — otherwise you are now signed in.')
+    }
   }
 
   const scrollTop = () => {
@@ -218,11 +238,11 @@ export default function Landing() {
           <div className="lp-faq">
             <details>
               <summary>Is BakeMaster free?</summary>
-              <p>Yes — everything is free. Just pick a baker name and start playing right away.</p>
+              <p>Yes — everything is free. Sign in with Google, an email, or just continue as a guest and start playing right away.</p>
             </details>
             <details>
               <summary>Do I need an account to play?</summary>
-              <p>No account needed — your progress is saved on this device under your baker name.</p>
+              <p>No — guest mode works too. But signing in with Google or email lets you keep your baker profile on this device.</p>
             </details>
             <details>
               <summary>Can I play on my phone?</summary>
@@ -271,22 +291,101 @@ export default function Landing() {
             <button className="auth-close" onClick={closeAuth} aria-label="Close">
               ×
             </button>
-            <h2 className="auth-title">🧁 What's your baker name?</h2>
-            <p className="auth-sub">Your progress is saved on this device — no account needed.</p>
+            <div className="auth-tabs">
+              <button
+                className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
+                onClick={() => { setMode('login'); setError(null); setNotice(null) }}
+              >
+                Sign in
+              </button>
+              <button
+                className={`auth-tab ${mode === 'register' ? 'active' : ''}`}
+                onClick={() => { setMode('register'); setError(null); setNotice(null) }}
+              >
+                Register
+              </button>
+            </div>
+
+            <button
+              className="btn google-btn"
+              onClick={async () => {
+                setBusy(true)
+                setError(null)
+                const res = await signInWithGoogle()
+                if (res.error) { setError(res.error); setBusy(false) }
+              }}
+              disabled={busy || !supabaseConfigured}
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.2 3.7-8.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.3 1.2-3.3 0-6-2.2-7-5.3l-3.9 3C3 20.5 7.2 24 12 24z"/>
+                <path fill="#FBBC05" d="M5 14.1c-.3-.8-.4-1.4-.4-2.1s.1-1.4.4-2.1l-3.9-3C.4 8.3 0 10.1 0 12s.4 3.7 1 5.1l4-3z"/>
+                <path fill="#EA4335" d="M12 4.7c1.8 0 3.3.6 4.5 1.8l3.4-3.3C17.9 1.1 15.2 0 12 0 7.2 0 3 3.5 1 8l4 3.1c1-3.1 3.7-6.4 7-6.4z"/>
+              </svg>
+              Continue with Google
+            </button>
+            {!supabaseConfigured && (
+              <p className="google-missing">
+                ⚙️ Supabase is not configured yet — add your project URL and anon key in{' '}
+                <code>src/config.js</code>.
+              </p>
+            )}
+
+            <div className="login-divider">
+              <span>{mode === 'login' ? 'or sign in with email' : 'or register with email'}</span>
+            </div>
+
             <form className="login-guest" onSubmit={handleSubmit}>
+              {mode === 'register' && (
+                <input
+                  className="quiz-input"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Baker name"
+                  required
+                />
+              )}
               <input
                 className="quiz-input"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Chef Marco"
-                maxLength={24}
-                autoFocus
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                required
               />
-              <button className="btn primary" type="submit">
-                Start baking
+              <div className="pass-wrap">
+                <input
+                  className="quiz-input"
+                  type={showPass ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Password (min. 6 characters)"
+                  minLength={6}
+                  required
+                />
+                <button
+                  type="button"
+                  className="pass-eye"
+                  onClick={() => setShowPass((s) => !s)}
+                  aria-label={showPass ? 'Hide password' : 'Show password'}
+                >
+                  {showPass ? '🙈' : '👁'}
+                </button>
+              </div>
+              {error && <p className="auth-error">{error}</p>}
+              {notice && <p className="auth-notice">{notice}</p>}
+              <button className="btn primary" type="submit" disabled={busy || !supabaseConfigured}>
+                {busy ? 'Please wait…' : mode === 'login' ? 'Sign in' : 'Create account'}
               </button>
             </form>
+
+            <div className="login-divider">
+              <span>or</span>
+            </div>
+            <button className="btn ghost" onClick={() => signInAsGuest('Guest')} disabled={busy}>
+              Continue as guest
+            </button>
           </div>
         </div>
       )}
