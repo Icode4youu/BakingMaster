@@ -804,12 +804,27 @@ main.bare > * { animation: none; }
 .bake-item.used { transform: scale(0.4) translateY(-10px); opacity: 0; pointer-events: none; }
 .bake-item.shake { animation: bakeShake 0.45s ease; }
 .bicon { font-size: 3rem; line-height: 1; }
-.bicon-img {
-  height: 58px; width: auto; display: block;
-  mix-blend-mode: multiply; /* hides the white JPEG backdrop on the counter */
-}
-.bicon.toss-img { height: 64px; mix-blend-mode: normal; }
+.bicon-img { height: 62px; width: auto; display: block; }
+.bicon.bp-img { height: 66px; margin: 0 auto; }
+.bicon.toss-img { height: 64px; }
 .bicon.toss { font-size: 2.3rem; }
+/* "how much do you need?" amount picker */
+.bake-picker {
+  position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); z-index: 30;
+  background: var(--cream); border: 3px solid var(--cocoa); border-radius: 14px;
+  padding: 16px 22px; text-align: center; max-width: 340px;
+  box-shadow: 0 16px 36px rgba(53, 37, 26, 0.45);
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bp-title { display: block; font-family: 'Fraunces', serif; font-size: 1.15rem; margin-top: 2px; }
+.bp-q { display: block; margin: 8px 0 12px; font-size: 0.85rem; color: var(--ink-2); }
+.bp-choices { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.bp-chip {
+  padding: 9px 16px; border-radius: 10px; border: 2px solid var(--cocoa);
+  background: #fffdf7; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+.bp-chip:hover { background: var(--gold); transform: translateY(-2px); }
 .blabel {
   background: rgba(255, 253, 247, 0.94); border: 2px solid var(--cocoa);
   border-radius: 999px; font-size: 0.68rem; font-weight: 800;

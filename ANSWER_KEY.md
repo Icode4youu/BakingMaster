@@ -35,23 +35,19 @@ letter shown matches the letter displayed in the game's dropdown.
 10. Bake for at least 25 minutes
 
 ### Level 4 — BAKE-ING! (bake simulation)
-Drop items into the bowl in this order:
-1. **Bread flour** (sift base, make a well)
-2. **Yeast** (one side of the flour)
-3. **White sugar** (beside the yeast)
-4. **Salt** (opposite side — away from yeast!)
-5. **Eggs** (into the well)
-6. **Evaporated milk** (start mixing)
-7. **Butter** (a little at a time)
-8. **Knead by hand** (smooth & elastic)
-9. **Cover & proof** (1 hr / doubled)
-10. **Punch down** (second knead)
-11. **Kitchen scale** (50 g per bun)
-12. **Greased sheet** (transfer buns)
-13. **Brush egg white** (glaze)
-14. **Oven** (bake ≥ 25 min)
+Tap each ingredient and pick the **correct amount**:
 
-**Impostors on the counter:** Vinegar, Ketchup, Ice cubes, Cheese
+| Ingredient | Correct amount | Distractors |
+|---|---|---|
+| Bread flour | **625 g** | 500 g · 750 g |
+| Yeast | **1 tbsp** | ½ tsp · 2 tbsp |
+| White sugar | **125 g** | 100 g · 150 g |
+| Salt | **½ tsp** | 1 tsp · 2 tsp |
+| Eggs | **2 pcs** | 1 pc · 3 pcs |
+| Evaporated milk | **300 mL** | 200 mL · 400 mL |
+| Butter | **80 g** | 60 g · 100 g |
+
+*Any order works — each wrong amount picked counts as a slip.*
 
 ---
 

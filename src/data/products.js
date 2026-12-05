@@ -32,30 +32,17 @@ export const products = [
       'Bake for at least 25 minutes.',
     ],
     distractors: ['Vinegar', 'Soy sauce', 'Chili flakes', 'Oatmeal', 'Ketchup', 'Mayonnaise'],
-    // LIST-ING! bake simulation — real ingredients first, then the procedure.
+    // BAKE-ING! simulation — tap each ingredient, then pick the right amount.
     sim: [
-      { action: 'Sift the base flour into the bowl and make a well.', item: { icon: '🌾', img: '/items/flour.jpeg', label: 'Bread flour' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🔥', label: 'Oven' }] },
-      { action: 'Add the yeast on one side of the flour.', item: { icon: '🫙', img: '/items/yeast.jpeg', label: 'Yeast' }, decoys: [{ icon: '🧂', label: 'Salt' }, { icon: '🍶', label: 'Vinegar' }] },
-      { action: 'Add the sugar beside the yeast.', item: { icon: '🍬', img: '/items/sugar.jpeg', label: 'White sugar' }, decoys: [{ icon: '🧂', label: 'Salt' }, { icon: '🌾', label: 'More flour' }] },
-      { action: 'Keep the salt away from the yeast — other side of the flour!', item: { icon: '🧂', img: '/items/salt.jpeg', label: 'Salt' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🫙', label: 'Yeast' }] },
-      { action: 'Crack the eggs into the well.', item: { icon: '🥚', img: '/items/eggs.jpeg', label: 'Eggs' }, decoys: [{ icon: '🥛', label: 'Milk' }, { icon: '🧈', label: 'Butter' }] },
-      { action: 'Pour in the evaporated milk and start mixing.', item: { icon: '🥛', img: '/items/milk.jpeg', label: 'Evaporated milk' }, decoys: [{ icon: '🍶', label: 'Vinegar' }, { icon: '💧', label: 'Water' }] },
-      { action: 'Work the butter into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.jpeg', label: 'Butter' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🥄', label: 'Whisk' }] },
-      { action: 'Work the dough until it turns smooth and elastic.', item: { icon: '👐', label: 'Knead by hand' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '🌀', label: 'Mixer' }] },
-      { action: 'Cover the bowl and let the dough double in size.', item: { icon: '⏳', label: 'Cover & proof' }, decoys: [{ icon: '🔥', label: 'Oven' }, { icon: '🖌️', label: 'Brush' }] },
-      { action: 'Deflate the dough and give it a quick second knead.', item: { icon: '👐', label: 'Punch down' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '⚖️', label: 'Scale' }] },
-      { action: 'Portion the dough — each bun needs exactly 50 g.', item: { icon: '⚖️', label: 'Kitchen scale' }, decoys: [{ icon: '🥄', label: 'Spoon' }, { icon: '🖌️', label: 'Brush' }] },
-      { action: 'Move the shaped buns onto their baking surface.', item: { icon: '🍳', label: 'Greased sheet' }, decoys: [{ icon: '🥣', label: 'Mixing bowl' }, { icon: '🔥', label: 'Oven' }] },
-      { action: 'Give the doubled buns a shiny glaze before baking.', item: { icon: '🖌️', label: 'Brush egg white' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
-      { action: 'Finish the bake — at least 25 minutes of heat.', item: { icon: '🔥', label: 'Oven' }, decoys: [{ icon: '❄️', label: 'Fridge' }, { icon: '🥣', label: 'Bowl' }] },
+      { action: 'Sift the flour into the bowl and make a well.', item: { icon: '🌾', img: '/items/flour.png', label: 'Bread flour', amount: '625 g', choices: ['500 g', '625 g', '750 g'] } },
+      { action: 'Sprinkle the yeast on one side of the flour.', item: { icon: '🫙', img: '/items/yeast.png', label: 'Yeast', amount: '1 tbsp', choices: ['½ tsp', '1 tbsp', '2 tbsp'] } },
+      { action: 'Add the sugar beside the yeast.', item: { icon: '🍬', img: '/items/sugar.png', label: 'White sugar', amount: '125 g', choices: ['100 g', '125 g', '150 g'] } },
+      { action: 'Keep the salt away from the yeast — other side!', item: { icon: '🧂', img: '/items/salt.png', label: 'Salt', amount: '½ tsp', choices: ['½ tsp', '1 tsp', '2 tsp'] } },
+      { action: 'Crack the eggs into the well.', item: { icon: '🥚', img: '/items/eggs.png', label: 'Eggs', amount: '2 pcs', choices: ['1 pc', '2 pcs', '3 pcs'] } },
+      { action: 'Pour in the evaporated milk.', item: { icon: '🥛', img: '/items/milk.png', label: 'Evaporated milk', amount: '300 mL', choices: ['200 mL', '300 mL', '400 mL'] } },
+      { action: 'Work the butter into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.png', label: 'Butter', amount: '80 g', choices: ['60 g', '80 g', '100 g'] } },
     ],
-    // Extra impostor items mixed onto the counter in the bake sim.
-    simExtras: [
-      { icon: '🍶', label: 'Vinegar' },
-      { icon: '🍅', label: 'Ketchup' },
-      { icon: '🧊', label: 'Ice cubes' },
-      { icon: '🧀', label: 'Cheese' },
-    ],
+    simExtras: [],
     quiz: [
       {
         prompt: 'How much bread flour is needed for the soft roll?',
