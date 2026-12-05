@@ -32,11 +32,15 @@ export const products = [
       'Bake for at least 25 minutes.',
     ],
     distractors: ['Vinegar', 'Soy sauce', 'Chili flakes', 'Oatmeal', 'Ketchup', 'Mayonnaise'],
-    // BAKE-ING! simulation — one correct item per recipe step.
+    // LIST-ING! bake simulation — real ingredients first, then the procedure.
     sim: [
-      { action: 'Sift the base flour into the bowl — yeast and sugar on one side, salt on the other.', item: { icon: '🌾', label: 'Bread flour' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🔥', label: 'Oven' }] },
-      { action: 'Add the liquid ingredients and start mixing.', item: { icon: '🥛', img: '/items/milk.png', label: 'Evaporated milk' }, decoys: [{ icon: '🍶', label: 'Vinegar' }, { icon: '🧂', label: 'Salt' }] },
-      { action: 'Work the fat into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.png', label: 'Butter' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🥄', label: 'Whisk' }] },
+      { action: 'Sift the base flour into the bowl and make a well.', item: { icon: '🌾', img: '/items/flour.png', label: 'Bread flour' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🔥', label: 'Oven' }] },
+      { action: 'Add the yeast on one side of the flour.', item: { icon: '🫙', img: '/items/yeast.png', label: 'Yeast' }, decoys: [{ icon: '🧂', label: 'Salt' }, { icon: '🍶', label: 'Vinegar' }] },
+      { action: 'Add the sugar beside the yeast.', item: { icon: '🍬', img: '/items/sugar.png', label: 'White sugar' }, decoys: [{ icon: '🧂', label: 'Salt' }, { icon: '🌾', label: 'More flour' }] },
+      { action: 'Keep the salt away from the yeast — other side of the flour!', item: { icon: '🧂', img: '/items/salt.png', label: 'Salt' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🫙', label: 'Yeast' }] },
+      { action: 'Crack the eggs into the well.', item: { icon: '🥚', img: '/items/eggs.png', label: 'Eggs' }, decoys: [{ icon: '🥛', label: 'Milk' }, { icon: '🧈', label: 'Butter' }] },
+      { action: 'Pour in the evaporated milk and start mixing.', item: { icon: '🥛', img: '/items/milk.png', label: 'Evaporated milk' }, decoys: [{ icon: '🍶', label: 'Vinegar' }, { icon: '💧', label: 'Water' }] },
+      { action: 'Work the butter into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.png', label: 'Butter' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🥄', label: 'Whisk' }] },
       { action: 'Work the dough until it turns smooth and elastic.', item: { icon: '👐', label: 'Knead by hand' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '🌀', label: 'Mixer' }] },
       { action: 'Cover the bowl and let the dough double in size.', item: { icon: '⏳', label: 'Cover & proof' }, decoys: [{ icon: '🔥', label: 'Oven' }, { icon: '🖌️', label: 'Brush' }] },
       { action: 'Deflate the dough and give it a quick second knead.', item: { icon: '👐', label: 'Punch down' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '⚖️', label: 'Scale' }] },

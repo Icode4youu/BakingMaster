@@ -9,16 +9,20 @@ letter shown matches the letter displayed in the game's dropdown.
 
 ### Level 1 — LIST-ING! (bake simulation)
 Drop items into the bowl in this order:
-1. **Bread flour** (sift base)
-2. **Evaporated milk** (liquids)
-3. **Butter** (work in fat)
-4. **Knead by hand** (smooth & elastic)
-5. **Cover & proof** (1 hr / doubled)
-6. **Punch down** (second knead)
-7. **Kitchen scale** (50 g per bun)
-8. **Greased sheet** (transfer buns)
-9. **Brush egg white** (glaze)
-10. **Oven** (bake ≥ 25 min)
+1. **Bread flour** (sift base, make a well)
+2. **Yeast** (one side of the flour)
+3. **White sugar** (beside the yeast)
+4. **Salt** (opposite side — away from yeast!)
+5. **Eggs** (into the well)
+6. **Evaporated milk** (start mixing)
+7. **Butter** (a little at a time)
+8. **Knead by hand** (smooth & elastic)
+9. **Cover & proof** (1 hr / doubled)
+10. **Punch down** (second knead)
+11. **Kitchen scale** (50 g per bun)
+12. **Greased sheet** (transfer buns)
+13. **Brush egg white** (glaze)
+14. **Oven** (bake ≥ 25 min)
 
 **Impostors on the counter:** Vinegar, Ketchup, Ice cubes, Cheese
 
