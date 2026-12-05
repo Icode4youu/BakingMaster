@@ -558,18 +558,18 @@ main.bare > * { animation: none; }
     linear-gradient(#bca9dd, #a794cf);
 }
 .bake-counter {
+  position: relative; height: 400px;
   background:
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 2px, transparent 2px 90px),
     linear-gradient(#cf9463, #b0713f);
-  padding: 22px 16px 24px; display: flex; justify-content: center;
 }
 .bake-bowlzone {
-  position: relative; padding: 12px 30px 6px; border-radius: 16px;
-  transition: box-shadow 0.15s, transform 0.15s;
+  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  padding: 14px 30px 8px; border-radius: 16px;
+  transition: box-shadow 0.15s;
 }
 .bake-bowlzone.over {
   box-shadow: 0 0 0 4px var(--gold), 0 10px 26px rgba(0, 0, 0, 0.3);
-  transform: scale(1.03);
 }
 .bake-bowlzone.wobble .bake-bowl { animation: bowlWobble 0.5s ease; }
 @keyframes bowlWobble {
@@ -637,27 +637,29 @@ main.bare > * { animation: none; }
 
 .bake-action { margin: 14px 0 0; font-size: 1rem; }
 
-/* cartoon items laid out on the counter */
-.bake-counter-items {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 10px; margin-top: 20px; width: 100%;
-}
+/* objects scattered on the counter (like the cartoon kitchen) */
 .bake-item {
-  display: flex; flex-direction: column; align-items: center; gap: 6px;
-  padding: 12px 8px; font-family: inherit; font-size: 0.82rem; font-weight: 800;
-  background: #fffdf7; border: 3px solid var(--cocoa); border-radius: 14px;
-  box-shadow: 0 4px 0 rgba(53, 37, 26, 0.4);
+  position: absolute; z-index: 8;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: none; padding: 4px; font-family: inherit;
   cursor: grab; touch-action: none; user-select: none;
-  transition: transform 0.2s, border-color 0.15s, box-shadow 0.12s, opacity 0.25s;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.18s, opacity 0.25s, filter 0.18s;
 }
-.bake-item:nth-child(odd) { transform: rotate(-1.2deg); }
-.bake-item:nth-child(even) { transform: rotate(1.1deg); }
-.bake-item:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 7px 0 rgba(53, 37, 26, 0.4); }
+.bake-item:nth-child(odd) { transform: rotate(-3deg); }
+.bake-item:nth-child(even) { transform: rotate(2.5deg); }
+.bake-item:hover { transform: translateY(-5px) scale(1.06); filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 8px rgba(217, 160, 63, 0.7)); }
 .bake-item:active { cursor: grabbing; }
 .bake-item.dragging { opacity: 0.3; }
-.bake-item.used { transform: scale(0.55); opacity: 0; pointer-events: none; }
-.bake-item.shake { animation: bakeShake 0.45s ease; border-color: var(--accent); background: var(--red-soft); }
-.bicon { font-size: 2rem; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.12)); }
+.bake-item.used { transform: scale(0.4) translateY(-10px); opacity: 0; pointer-events: none; }
+.bake-item.shake { animation: bakeShake 0.45s ease; }
+.bicon { font-size: 2.7rem; line-height: 1; }
+.blabel {
+  background: rgba(255, 253, 247, 0.94); border: 2px solid var(--cocoa);
+  border-radius: 999px; font-size: 0.62rem; font-weight: 800;
+  padding: 2px 9px; white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(53, 37, 26, 0.3);
+}
 
 /* dragged ghost + tossed item */
 .bake-ghost {
@@ -697,10 +699,10 @@ main.bare > * { animation: none; }
 }
 @media (max-width: 720px) {
   .bake-sim { padding: 18px; }
-  .bake-counter-items { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 420px) {
-  .bake-counter-items { grid-template-columns: repeat(3, 1fr); }
+  .bake-counter { height: 350px; }
+  .bake-bowl { transform: scale(0.82); }
+  .bicon { font-size: 2rem; }
+  .blabel { font-size: 0.56rem; padding: 1px 6px; }
 }
 
 /* timer */

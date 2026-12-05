@@ -21,6 +21,17 @@ function shuffle(arr) {
   return a
 }
 
+// Counter layout — items sit around the bowl like objects on a workbench
+// (percent positions relative to the counter stage).
+const SLOTS = [
+  { l: '5%', t: '4%' }, { l: '17%', t: '0%' }, { l: '29%', t: '6%' },
+  { l: '66%', t: '2%' }, { l: '78%', t: '0%' }, { l: '88%', t: '6%' },
+  { l: '3%', t: '40%' }, { l: '12%', t: '64%' },
+  { l: '88%', t: '42%' }, { l: '80%', t: '66%' },
+  { l: '22%', t: '80%' }, { l: '38%', t: '86%' },
+  { l: '56%', t: '86%' }, { l: '72%', t: '80%' },
+]
+
 // An item tossed into the bowl — arcs through the air, then plops in.
 function TossChip({ opt, from, to }) {
   return (
@@ -159,6 +170,27 @@ export default function BakeSim({ level, onFinish }) {
       <div className="bake-scene">
         <div className="bake-wall" aria-hidden="true" />
         <div className="bake-counter">
+          {/* objects scattered on the counter */}
+          {!finished &&
+            items.map((opt, i) => {
+              const used = opt.stepIdx >= 0 && opt.stepIdx < idx
+              const slot = SLOTS[i % SLOTS.length]
+              return (
+                <button
+                  key={opt.label}
+                  type="button"
+                  className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
+                    drag?.opt.label === opt.label ? 'dragging' : ''
+                  }`}
+                  style={{ left: slot.l, top: slot.t }}
+                  onPointerDown={(e) => startDrag(e, opt)}
+                >
+                  <span className="bicon">{opt.icon}</span>
+                  <span className="blabel">{opt.label}</span>
+                </button>
+              )
+            })}
+
           <div
             ref={bowlRef}
             className={`bake-bowlzone bake-station ${zoneHot ? 'over' : ''} ${wobble ? 'wobble' : ''}`}
@@ -205,27 +237,6 @@ export default function BakeSim({ level, onFinish }) {
               </div>
             </div>
           </div>
-
-          {!finished && (
-            <div className="bake-counter-items">
-              {items.map((opt) => {
-                const used = opt.stepIdx >= 0 && opt.stepIdx < idx
-                return (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
-                      drag?.opt.label === opt.label ? 'dragging' : ''
-                    }`}
-                    onPointerDown={(e) => startDrag(e, opt)}
-                  >
-                    <span className="bicon">{opt.icon}</span>
-                    <span>{opt.label}</span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
         </div>
       </div>
 
