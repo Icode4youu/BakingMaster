@@ -4,14 +4,6 @@ import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 150
 
-
-// Counter layout — tidy rows: dry ingredients in the back, wet ones
-// lined up in front of the bowl (percent positions on the counter).
-const SLOTS = [
-  { l: '8%', t: '4%' }, { l: '32%', t: '4%' }, { l: '56%', t: '4%' }, { l: '80%', t: '4%' }, // back row
-  { l: '18%', t: '78%' }, { l: '50%', t: '82%' }, { l: '82%', t: '78%' }, // front row
-]
-
 // What each item does INSIDE the bowl, derived from its label.
 // Ingredient words are checked first; everything else is a tool/action.
 function fxOf(opt) {
@@ -51,10 +43,17 @@ function mixColor(deposits) {
 }
 
 // Renders the custom illustrated icon when the item has one, else the emoji.
-function ItemIcon({ opt, className = 'bicon' }) {
+function ItemIcon({ opt, className = 'bs-icon' }) {
   const [err, setErr] = useState(false)
   if (opt.img && !err) {
-    return <img className={`${className}-img`} src={opt.img} alt={opt.label} onError={() => setErr(true)} />
+    return (
+      <img
+        className={`${className}-img`}
+        src={opt.img}
+        alt={opt.label}
+        onError={() => setErr(true)}
+      />
+    )
   }
   return <span className={className}>{opt.icon}</span>
 }
@@ -77,10 +76,10 @@ function TossChip({ opt, from, to }) {
   )
 }
 
-// BAKE-ING! final game: the counter holds only the recipe's real
-// ingredients — tap one, pick the right amount, and it pours into the
-// bowl. The bowl fills up for real: liquids raise the level, eggs crack
-// in, and every item stays visible in the mix.
+// BAKE-ING! final game: pick each ingredient from the pantry, measure the
+// right amount on the scale panel, and watch it pour into the bowl. The
+// bowl fills up for real — liquids raise the level, eggs crack in, and
+// every item stays visible in the mix.
 export default function BakeSim({ level, onFinish }) {
   const steps = level.sim
   const [done, setDone] = useState(() => new Set()) // stepIdx of measured items
@@ -111,7 +110,7 @@ export default function BakeSim({ level, onFinish }) {
   )
 
   const doneCount = done.size
-  const fillH = Math.min(96, 14 + deposits.length * 10)
+  const fillH = Math.min(64, 12 + deposits.length * 8)
   const mixCol = mixColor(deposits)
 
   function tossInto(opt, pos) {
@@ -121,7 +120,7 @@ export default function BakeSim({ level, onFinish }) {
       opt,
       from: pos,
       to: bowl
-        ? { x: bowl.left + bowl.width / 2, y: bowl.top + 34 }
+        ? { x: bowl.left + bowl.width / 2, y: bowl.top + 30 }
         : { x: pos.x, y: pos.y - 80 },
     })
     setTimeout(() => {
@@ -223,57 +222,61 @@ export default function BakeSim({ level, onFinish }) {
   }
 
   return (
-    <div className="bake-sim">
-      <Timer seconds={TIME_LIMIT} running={!finished} resetKey={0} onExpire={handleTimeout} />
-
-      <div className="bake-meta">
-        <span>
-          Measured {doneCount} of {steps.length} ingredients
-        </span>
-        <span>Slips: {mistakes}</span>
+    <div className="bs-sim">
+      <div className="bs-topbar">
+        <Timer seconds={TIME_LIMIT} running={!finished} resetKey={0} onExpire={handleTimeout} />
+        <div className="bs-hud">
+          <span className="bs-pill">
+            <i className="bs-pill-dot" />
+            Measured {doneCount} of {steps.length} ingredients
+          </span>
+          <span className={`bs-pill ${mistakes ? 'warn' : ''}`}>Slips: {mistakes}</span>
+        </div>
       </div>
 
-      {/* ---------- cartoon kitchen scene ---------- */}
-      <div className="bake-scene">
-        <div className="bake-wall" aria-hidden="true">
-          <span className="bake-note" style={{ left: '7%', top: '14%', transform: 'rotate(-5deg)' }} />
-          <span className="bake-note" style={{ left: '15%', top: '22%', transform: 'rotate(3deg)' }} />
-          <span className="bake-note" style={{ left: '80%', top: '12%', transform: 'rotate(4deg)' }} />
-          <span className="bake-note" style={{ left: '88%', top: '20%', transform: 'rotate(-3deg)' }} />
-        </div>
-        <div className="bake-counter">
-          <div className="bake-pin" aria-hidden="true">
-            <i className="ph" />
-            <i className="pb" />
-            <i className="ph" />
+      <div className="bs-workbench">
+        {/* ---------- pantry: the recipe's ingredients ---------- */}
+        <div className="bs-pantry">
+          <div className="bs-section-head">
+            <span className="bs-kicker">INGREDIENT PANTRY</span>
+            <span className="bs-subhint">tap → measure → pour</span>
           </div>
-
-          {/* the recipe's ingredients on the counter */}
-          {!finished &&
-            items.map((opt, i) => {
+          <div className="bs-grid">
+            {items.map((opt) => {
               const used = done.has(opt.stepIdx)
-              const slot = SLOTS[i % SLOTS.length]
               return (
                 <button
                   key={opt.label}
                   type="button"
-                  className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
+                  disabled={used || finished}
+                  className={`bs-card ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
                     drag?.opt.label === opt.label ? 'dragging' : ''
                   }`}
-                  style={{ left: slot.l, top: slot.t, transform: 'translateX(-50%)' }}
                   onPointerDown={(e) => startDrag(e, opt)}
                 >
-                  <ItemIcon opt={opt} />
-                  <span className="blabel">{opt.label}</span>
+                  {used && <span className="bs-check">✓</span>}
+                  <span className="bs-card-art">
+                    <ItemIcon opt={opt} />
+                  </span>
+                  <span className="bs-card-label">{opt.label}</span>
+                  {used && opt.amount && <span className="bs-card-amt">{opt.amount}</span>}
                 </button>
               )
             })}
+          </div>
+        </div>
+
+        {/* ---------- mixing station: bowl + scale panel ---------- */}
+        <div className="bs-board">
+          <div className="bs-section-head">
+            <span className="bs-kicker">MIXING STATION</span>
+            <span className="bs-subhint">{pick ? 'weigh it!' : 'waiting…'}</span>
+          </div>
 
           <div
             ref={bowlRef}
-            className={`bake-bowlzone bake-station ${zoneHot ? 'over' : ''} ${wobble ? 'wobble' : ''}`}
+            className={`bs-station bake-station ${zoneHot ? 'over' : ''} ${wobble ? 'wobble' : ''}`}
           >
-            <span className="bake-drop-hint">{zoneHot ? 'Release to add!' : 'Drop items here'}</span>
             <div className="bake-mixer" aria-hidden="true">
               <i className="m-body" />
               <i className="m-vent" />
@@ -281,12 +284,10 @@ export default function BakeSim({ level, onFinish }) {
               <i className="m-beater m2" />
             </div>
             <div className="bake-bowl">
-              {/* batter — starts empty, fills & recolors as items land */}
               {mixCol && (
                 <div key={deposits.length} className="bake-fill" style={{ height: fillH, background: mixCol }}>
                   <div className="bake-surface" style={{ background: mixCol }} />
                   {swirlKey > 0 && <span key={swirlKey} className="bake-swirl" />}
-                  {/* the last thing dropped in, sitting on the surface */}
                   {piece?.fx === 'egg' && (
                     <span key={piece.key} className="bake-egg">
                       <i className="yolk" />
@@ -301,7 +302,6 @@ export default function BakeSim({ level, onFinish }) {
                   )}
                 </div>
               )}
-              {/* every ingredient you've measured stays in the mix */}
               <div className="bake-added">
                 {deposits.map((d, i) => (
                   <span
@@ -336,7 +336,6 @@ export default function BakeSim({ level, onFinish }) {
                   {toolAnim.icon}
                 </span>
               )}
-              {/* the finished bake rises out of the bowl */}
               {finished && !timedOut && (
                 <>
                   <span className="bake-product">{level.productEmoji}</span>
@@ -350,31 +349,41 @@ export default function BakeSim({ level, onFinish }) {
                 </>
               )}
             </div>
+            <span className="bs-station-hint">
+              {zoneHot ? 'release to pour!' : 'drop items here'}
+            </span>
           </div>
 
-          {/* amount picker — "how much of this do you need?" */}
-          {pick && (
-            <div className="bake-picker">
-              <ItemIcon opt={pick.opt} className="bicon bp" />
-              <strong className="bp-title">{pick.opt.label}</strong>
-              <span className="bp-q">{steps[pick.opt.stepIdx].action} How much do you need?</span>
-              <div className="bp-choices">
+          {/* scale panel — "how much do you need?" */}
+          {pick ? (
+            <div className="bs-scale">
+              <span className="bs-scale-art">
+                <ItemIcon opt={pick.opt} className="bicon bp" />
+              </span>
+              <div className="bs-scale-body">
+                <strong>{pick.opt.label}</strong>
+                <span>{steps[pick.opt.stepIdx].action} How much?</span>
+              </div>
+              <div className="bs-choices">
                 {pick.opt.choices.map((c) => (
-                  <button key={c} type="button" className="bp-chip" onClick={() => chooseAmount(c)}>
+                  <button key={c} type="button" className="bs-choice" onClick={() => chooseAmount(c)}>
                     {c}
                   </button>
                 ))}
               </div>
             </div>
+          ) : (
+            <div className="bs-scale idle">
+              <strong>{finished ? 'Bake complete! 🎉' : 'Select an ingredient'}</strong>
+              <span>
+                {finished
+                  ? 'Check your results below.'
+                  : 'Tap a pantry card, then pick the correct amount for the recipe.'}
+              </span>
+            </div>
           )}
         </div>
       </div>
-
-      {!finished && !pick && (
-        <p className="bake-action">
-          <strong>Tip:</strong> tap an ingredient, then pick the right amount for the recipe.
-        </p>
-      )}
 
       {finished && (
         <div className={`feedback ${timedOut ? 'bad' : 'good'}`}>

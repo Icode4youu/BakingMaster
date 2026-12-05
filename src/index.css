@@ -1372,3 +1372,118 @@ body { overscroll-behavior-y: none; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- BakeSim: Warm Bakery Workbench ---------- */
+.bs-sim { display: flex; flex-direction: column; gap: 14px; width: 100%; user-select: none; }
+.bs-topbar { display: flex; flex-direction: column; gap: 10px; }
+.bs-hud { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.bs-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #fff8ee; border: 1px solid #e4d3b8; color: #4a3525;
+  padding: 5px 14px; border-radius: 999px; font-size: 0.86rem; font-weight: 600;
+}
+.bs-pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #4e8a5a; }
+.bs-pill.warn { background: #fdeae4; border-color: #eab3a4; color: #9e3622; }
+
+/* main 2-column workbench */
+.bs-workbench {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.95fr); gap: 16px;
+  background: linear-gradient(180deg, #f6ead7 0%, #edd9bc 100%);
+  border: 2px solid #d9bf9a; border-radius: 20px; padding: 16px;
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.65), 0 8px 22px rgba(74,53,37,0.08);
+}
+.bs-pantry {
+  background: rgba(255,252,246,0.82); border: 1.5px solid #e2ceb0; border-radius: 16px;
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+.bs-section-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding-bottom: 8px; border-bottom: 1.5px dashed #e2ceb0;
+}
+.bs-kicker { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; color: #8c5832; }
+.bs-subhint { font-size: 0.78rem; font-weight: 600; color: #8a7560; }
+
+/* ingredient cards */
+.bs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.bs-card {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 6px; min-height: 108px; padding: 10px 8px;
+  background: #fffdf9; border: 2px solid #e3d1b7; border-bottom-width: 4px; border-radius: 14px;
+  cursor: pointer; font-family: inherit; color: #3d2c1e; touch-action: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.bs-card:hover:not(:disabled) {
+  transform: translateY(-3px); border-color: #c76b37;
+  box-shadow: 0 6px 14px rgba(138, 84, 42, 0.16);
+}
+.bs-card:active:not(:disabled) { transform: translateY(0) scale(0.97); }
+.bs-card.dragging { opacity: 0.4; transform: scale(0.95); }
+.bs-card.used { background: #eef7f0; border-color: #9ec9a8; cursor: default; opacity: 0.85; }
+.bs-card.shake { animation: bakeShake 0.42s ease; border-color: #c9452c; background: #fdeae5; }
+.bs-check {
+  position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border-radius: 50%;
+  background: #4e8a5a; color: #fff; font-size: 0.72rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.bs-card-art { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; }
+.bs-icon { font-size: 2.1rem; line-height: 1; }
+.bs-icon-img { width: 56px; height: 56px; object-fit: contain; pointer-events: none; }
+.bs-card-label { font-size: 0.82rem; font-weight: 700; line-height: 1.2; text-align: center; word-break: break-word; }
+.bs-card-amt {
+  font-size: 0.7rem; font-weight: 800; color: #3d7549; background: #d8eedc;
+  padding: 2px 8px; border-radius: 999px;
+}
+
+/* mixing station (right column) */
+.bs-board {
+  background: rgba(255,252,246,0.82); border: 1.5px solid #e2ceb0; border-radius: 16px;
+  padding: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+.bs-station {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 56px 10px 30px; border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.04) 0 22px, rgba(255,255,255,0.04) 22px 44px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0 22px, rgba(255,255,255,0.04) 22px 44px),
+    linear-gradient(#d99a62, #b5713e);
+  border: 2px solid #a5673a;
+  transition: box-shadow 0.15s;
+}
+.bs-station.over { box-shadow: 0 0 0 4px var(--gold), 0 10px 26px rgba(0,0,0,0.3); }
+.bs-station .bake-mixer { top: -14px; left: 52%; }
+.bs-station .bake-bowl { transform: scale(0.72); transform-origin: center bottom; }
+.bs-station-hint {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  font-size: 0.72rem; font-weight: 700; color: rgba(255,248,238,0.9);
+  text-transform: uppercase; letter-spacing: 0.08em; pointer-events: none;
+}
+
+/* scale panel — pick the correct amount */
+.bs-scale {
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center;
+  background: #ffffff; border: 2px solid #d9bf9a; border-radius: 14px; padding: 12px 14px;
+  animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bs-scale.idle { display: flex; flex-direction: column; gap: 4px; text-align: center; color: #8a7560; }
+.bs-scale.idle strong { color: #4a3525; }
+.bs-scale-art { grid-row: span 2; display: flex; align-items: center; justify-content: center; }
+.bs-scale-body { display: flex; flex-direction: column; gap: 2px; font-size: 0.82rem; color: #8a7560; }
+.bs-scale-body strong { font-family: 'Fraunces', serif; font-size: 1.05rem; color: #3d2c1e; }
+.bs-choices { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bs-choice {
+  padding: 10px; border: 2px solid #d9bf9a; border-radius: 10px;
+  background: #fffdf9; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+  color: #3d2c1e; font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+.bs-choice:hover { border-color: #c76b37; background: #f7e9d8; transform: translateY(-2px); }
+.bs-choice:active { transform: scale(0.96); }
+
+@media (max-width: 900px) {
+  .bs-workbench { grid-template-columns: 1fr; }
+  .bs-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .bs-card { min-height: 96px; }
+  .bs-icon-img { width: 44px; height: 44px; }
+  .bs-station .bake-bowl { transform: scale(0.6); }
+  .bs-choices { grid-template-columns: repeat(3, 1fr); }
+}
