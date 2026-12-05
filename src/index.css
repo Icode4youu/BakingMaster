@@ -1,17 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
 :root {
-  --bg: #faf5ec;
-  --card: #fffdf8;
-  --ink: #3d3229;
-  --muted: #8a7a68;
-  --accent: #b0562a;
-  --accent-soft: #f7e3d2;
-  --gold: #d9a441;
-  --green: #4e8a5a;
-  --green-soft: #dff0e2;
-  --red-soft: #fbe3dc;
-  --border: #e8ddc8;
-  --radius: 14px;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bg: #fdf3e9;
+  --card: #fffdf9;
+  --ink: #3f2d22;
+  --muted: #94745f;
+  --accent: #d14f6a;
+  --accent-soft: #fce4e9;
+  --gold: #e8a33d;
+  --green: #2f9e5f;
+  --green-soft: #ddf0e4;
+  --red-soft: #fce3df;
+  --border: #f0ddd0;
+  --radius: 18px;
+  font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -1427,3 +1429,134 @@ main.bare > * { animation: none; }
 /* ---------- auth modal (name only) ---------- */
 .auth-title { margin: 0 0 4px; font-size: 1.25rem; text-align: center; }
 .auth-sub { margin: 0 0 16px; color: var(--muted); font-size: 0.88rem; text-align: center; }
+
+/* ================================================================
+   BakeMaster visual refresh — rounded bakery look.
+   Overrides the base theme so the UI reads as a different product:
+   floating pill header, chunky buttons, solid borders, berry palette.
+   ================================================================ */
+
+h1, h2, h3, .brand, .lp-sec-title, .quiz-prompt {
+  font-family: 'Baloo 2', 'Nunito', sans-serif;
+}
+
+body { background: var(--bg); }
+
+/* ---------- floating pill header ---------- */
+.site-header {
+  top: 12px; margin: 12px 16px 0;
+  border: 2px solid var(--border); border-radius: 999px;
+  border-bottom-width: 2px; border-bottom-style: solid;
+  box-shadow: 0 12px 30px rgba(63, 45, 34, 0.12);
+  padding: 8px 18px;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+}
+.brand { font-size: 1.25rem; font-weight: 800; }
+.brand-icon {
+  width: 36px; height: 36px; border-radius: 12px; font-size: 1.15rem;
+  background: linear-gradient(135deg, #d14f6a, #e2703a);
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 3px 0 #a63b51;
+}
+.brand:hover .brand-icon { transform: rotate(-8deg) scale(1.08); }
+.site-header nav a { padding: 6px 13px; border-radius: 999px; }
+.site-header nav a:hover { background: var(--accent-soft); }
+.stat { border-radius: 12px; }
+
+/* ---------- chunky buttons ---------- */
+.btn { border-radius: 12px; font-family: 'Nunito', inherit; }
+.btn.primary { box-shadow: 0 4px 0 #a63b51; }
+.btn.primary::after { display: none; }
+.btn.primary:hover:not(:disabled) { transform: translateY(-1px); }
+.btn.primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #a63b51; }
+.btn.ghost { border: 2px solid var(--border); }
+.btn.light { border-radius: 12px; box-shadow: 0 4px 0 rgba(0,0,0,0.18); }
+.btn.outline { border: 2px solid rgba(255, 255, 255, 0.5); }
+
+/* ---------- hero gradients → raspberry / caramel ---------- */
+.hero-banner, .get-app {
+  background: linear-gradient(135deg, #b23a54 0%, #d14f6a 50%, #e2703a 100%);
+}
+.lp-hero {
+  background: linear-gradient(160deg, #9c3148 0%, #c94d64 55%, #e2703a 100%);
+}
+.lp-cta { background: linear-gradient(135deg, #7e2739 0%, #a8384f 60%, #c94d64 100%); }
+.lp-footer { background: #38200f; }
+
+/* ---------- solid borders (drop the dashed-stitch look) ---------- */
+.site-header { border-bottom-style: solid; }
+.site-footer, .bottom-nav { border-top-style: solid; }
+.hero-inner { border-style: solid; }
+.order-slot { border-style: solid; }
+.map-dot.locked, .video-placeholder { border-style: solid; }
+.recipe-table td { border-bottom-style: solid; }
+.login-divider::before, .login-divider::after { border-top-style: solid; }
+.lb-row { border-bottom-style: solid; }
+.lp-faq details { border-radius: 16px; }
+
+/* ---------- sprinkles decoration on the landing hero ---------- */
+.lp-hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background-image:
+    radial-gradient(circle 3px, #ffd98a 98%, transparent),
+    radial-gradient(circle 3px, #ffe9f0 98%, transparent),
+    radial-gradient(circle 3px, #ffb0c2 98%, transparent);
+  background-size: 90px 90px, 130px 130px, 170px 170px;
+  background-position: 10px 20px, 40px 60px, 80px 10px;
+}
+
+/* ---------- cards & tiles ---------- */
+.level-card { border-left: 5px solid var(--border); border-radius: 16px; }
+.level-card[data-product='soft-roll'] { border-left-color: #e8b36a; }
+.level-card[data-product='cookie'] { border-left-color: #c98d55; }
+.level-card[data-product='swiss-roll'] { border-left-color: #e8a8b0; }
+.level-card[data-product='moist-chocolate'] { border-left-color: #8a5a3a; }
+.level-icon { border-radius: 14px; }
+.lesson-block, .quiz, .picklist, .sequence-game, .side-card, .match-card {
+  border-radius: 16px; box-shadow: 0 4px 16px rgba(63, 45, 34, 0.06);
+}
+.hub-card { border-radius: 16px; }
+.hub-card.blue { background: #fce4e9; }
+.hub-card.blue .hub-icon { color: #d14f6a; }
+.hub-card.green { background: #ddf0e4; }
+.hub-card.yellow { background: #fbeeC9; }
+.badge-card { border-radius: 16px; }
+.shelf-card { border-radius: 16px; }
+.product-art-img { border-radius: 14px; }
+
+/* ---------- nav pills on section pages ---------- */
+.back-link {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 999px;
+  padding: 5px 14px;
+}
+.back-link:hover { border-color: var(--accent); }
+
+/* ---------- bottom nav ---------- */
+.bottom-nav a { border-radius: 14px; }
+
+/* ---------- landing tweaks ---------- */
+.lp-section.alt { background: #fdeee0; }
+.lp-pill {
+  background: rgba(255, 255, 255, 0.14);
+}
+.lp-level { border-radius: 14px; }
+.lp-feature { border-radius: 16px; }
+.lp-feature-icon { background: var(--accent-soft); }
+.lp-step { border-radius: 16px; }
+.lp-stitch-card { border-radius: 16px; }
+.lp-level small { color: #b23a54; }
+.qr-card, .landing-card { border-radius: 18px; }
+.product-heading { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+.notice { border-radius: 14px; }
+.hero-progress-fill { background: linear-gradient(90deg, #ffd98a, #ffb0c2); }
+.lp-accent {
+  background: linear-gradient(90deg, #ffd98a, #ffe9f0, #ffd98a, #ffc9d4);
+  background-size: 300% auto;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- mobile header keeps the pill look ---------- */
+@media (max-width: 720px) {
+  .site-header { margin: 8px 10px 0; padding: 6px 14px; }
+}

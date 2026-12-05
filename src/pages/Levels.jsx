@@ -39,6 +39,7 @@ export default function Levels() {
                 return (
                   <div
                     key={lvl.id}
+                    data-product={lvl.productId}
                     className={`level-card ${open ? 'unlocked' : 'locked'} ${result?.passed ? 'passed' : ''}`}
                   >
                     <div className="level-icon">

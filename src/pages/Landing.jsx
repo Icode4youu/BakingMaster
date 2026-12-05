@@ -88,6 +88,12 @@ export default function Landing() {
           <span className="lp-float e3">🍪</span>
         </div>
         <div className="lp-hero-inner">
+          <div className="lp-demo-slot">
+            <div className="lp-float-card fc1">🏅 Scale Star</div>
+            <div className="lp-float-card fc2">✨ +10 pts</div>
+            <GameDemo />
+          </div>
+
           <div className="lp-left">
             <span className="lp-pill">🧁 BAKE MASTER</span>
             <h1>
@@ -116,10 +122,26 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="lp-demo-slot">
-            <div className="lp-float-card fc1">🏅 Scale Star</div>
-            <div className="lp-float-card fc2">✨ +10 pts</div>
-            <GameDemo />
+        </div>
+      </section>
+
+      {/* ---------- PRODUCTS ---------- */}
+      <section className="lp-section reveal">
+        <div className="lp-inner">
+          <span className="lp-sec-kicker">What you'll bake</span>
+          <h2 className="lp-sec-title">Four products to master</h2>
+          <p className="lp-sec-sub">
+            Each one teaches real ingredients, exact measurements, and the correct procedure —
+            from soft rolls to fudgy chocolate cake.
+          </p>
+          <div className="lp-stitch-grid">
+            {products.map((p) => (
+              <div key={p.id} className="lp-stitch-card">
+                <ProductArt product={p} label={false} />
+                <strong>{p.name}</strong>
+                <p>{p.tagline}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -163,27 +185,6 @@ export default function Landing() {
                 </div>
                 <strong>{l.title}</strong>
                 <span className="lp-level-badge">🏅 {l.badge}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- PRODUCTS ---------- */}
-      <section className="lp-section reveal">
-        <div className="lp-inner">
-          <span className="lp-sec-kicker">What you'll bake</span>
-          <h2 className="lp-sec-title">Four products to master</h2>
-          <p className="lp-sec-sub">
-            Each one teaches real ingredients, exact measurements, and the correct procedure —
-            from soft rolls to fudgy chocolate cake.
-          </p>
-          <div className="lp-stitch-grid">
-            {products.map((p) => (
-              <div key={p.id} className="lp-stitch-card">
-                <ProductArt product={p} label={false} />
-                <strong>{p.name}</strong>
-                <p>{p.tagline}</p>
               </div>
             ))}
           </div>
