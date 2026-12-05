@@ -30,11 +30,18 @@ export default function Home() {
 
   return (
     <div className="home">
-      {/* ---------- bakeshop storefront: awning + wooden sign + special tag ---------- */}
-      <section className="store-hero">
-        <div className="store-awning" aria-hidden="true" />
-        <div className="store-sign">
-          <div className="store-main">
+      {/* ---------- bakeshop scene: tile wall, wooden counter, products on display ---------- */}
+      <section className="shop-hero">
+        <div className="shop-wall" aria-hidden="true">
+          <span className="shop-sign">★ OPEN · FRESH DAILY ★</span>
+        </div>
+        <div className="shop-counter">
+          <div className="shop-prodrow" aria-hidden="true">
+            {products.map((p) => (
+              <span key={p.id} className="shop-prod">{p.emoji}</span>
+            ))}
+          </div>
+          <div className="shop-card">
             <span className="store-kicker">🧁 BAKE MASTER BAKESHOP</span>
             <h1>{user ? `Welcome back, ${user.name.split(' ')[0]}!` : 'Become a Bake Master!'}</h1>
             <p className="store-sub">

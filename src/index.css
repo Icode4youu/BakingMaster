@@ -1548,31 +1548,61 @@ body { overscroll-behavior-y: none; }
   animation: steamUp 1.9s ease-in-out infinite;
 }
 
-/* ---------- dashboard v2: bakeshop storefront ---------- */
-.store-hero { border: 3px solid var(--cocoa); border-radius: 18px; overflow: hidden; margin-top: 6px; }
-/* scalloped awning — alternating rust & cream bumps */
-.store-awning {
-  height: 24px;
-  background-image:
-    radial-gradient(circle 19px at 18px -4px, #b8542e 0 19px, transparent 19.5px),
-    radial-gradient(circle 19px at 54px -4px, #f3e6cd 0 19px, transparent 19.5px);
-  background-size: 72px 24px; background-repeat: repeat-x;
-  background-color: #35251a;
-}
-.store-sign {
-  display: flex; gap: 28px; align-items: flex-start; justify-content: space-between;
-  padding: 24px clamp(20px, 3.5vw, 44px) 30px;
+/* ---------- dashboard v2: illustrated bakeshop scene ---------- */
+.shop-hero { border: 3px solid var(--cocoa); border-radius: 18px; overflow: hidden; margin-top: 6px; }
+/* purple tile wall like the bake sim */
+.shop-wall {
+  position: relative; height: 72px;
   background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 3px, transparent 3px 90px),
-    linear-gradient(#4a3121, #35251a);
-  color: #f3e6cd;
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 62px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 36px),
+    linear-gradient(#c2b0de, #a794cf);
 }
-.store-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; color: #d9a03f; }
-.store-main h1 {
-  font-family: 'Fraunces', serif; font-size: clamp(1.9rem, 3.5vw, 2.6rem);
-  margin: 6px 0 8px; color: #fffdf7;
+/* hanging "open" sign on the wall */
+.shop-sign {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-1.5deg);
+  background: #35251a; color: #f3e6cd; border: 2px solid #8a6134; border-radius: 8px;
+  padding: 5px 22px; font-weight: 800; letter-spacing: 0.22em; font-size: 0.72rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
-.store-sub { color: #cfb898; margin: 0 0 14px; max-width: 540px; }
+/* wooden counter below */
+.shop-counter {
+  position: relative; display: flex; gap: 24px; align-items: flex-end; justify-content: space-between;
+  padding: 68px clamp(18px, 3vw, 40px) 26px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.05) 0 30px, rgba(255, 255, 255, 0.035) 30px 60px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 30px, rgba(255, 255, 255, 0.035) 30px 60px),
+    linear-gradient(#d2985f, #b0713f);
+}
+/* products sitting on the counter's back edge */
+.shop-prodrow {
+  position: absolute; top: -28px; right: clamp(18px, 4vw, 64px); z-index: 3;
+  display: flex; gap: 24px;
+}
+.shop-prod {
+  font-size: 3.4rem; line-height: 1;
+  filter: drop-shadow(0 10px 8px rgba(74, 43, 20, 0.4));
+  animation: prodBob 3s ease-in-out infinite;
+}
+.shop-prod:nth-child(2) { animation-delay: 0.4s; }
+.shop-prod:nth-child(3) { animation-delay: 0.8s; }
+.shop-prod:nth-child(4) { animation-delay: 1.2s; }
+@keyframes prodBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+/* greeting card overlapping the counter */
+.shop-card {
+  flex: 1; max-width: 580px;
+  background: #fffdf7; border: 3px solid var(--cocoa); border-radius: 14px;
+  padding: 20px 24px; box-shadow: 0 14px 28px rgba(74, 43, 20, 0.35);
+}
+.store-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; color: #b8542e; }
+.shop-card h1 {
+  font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  margin: 6px 0 8px; color: var(--ink);
+}
+.store-sub { color: var(--ink-2); margin: 0 0 14px; max-width: 540px; }
 /* wooden rank plaque */
 .rank-plaque {
   display: inline-block; background: linear-gradient(#6e4526, #573217);
@@ -1580,8 +1610,11 @@ body { overscroll-behavior-y: none; }
   font-weight: 800; color: #f3e6cd; margin-bottom: 14px;
   box-shadow: 0 3px 0 #2a1a0e, inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
-.store-hero .hero-progress-track { background: rgba(255, 255, 255, 0.15); }
-.store-hero .hero-progress-label { color: #cfb898; }
+/* colored menu-tile icons */
+.menu-tile:nth-child(1) .mt-icon { background: #e9dcf2; color: #7a5ea8; }
+.menu-tile:nth-child(2) .mt-icon { background: #fde4d3; color: #c76b37; }
+.menu-tile:nth-child(3) .mt-icon { background: #f7ecc9; color: #a07d14; }
+.menu-tile:nth-child(4) .mt-icon { background: #ddeee0; color: #4e8a5a; }
 /* pinned "today's special" ticket */
 .special-tag {
   position: relative; flex: 0 0 268px;
@@ -1668,7 +1701,10 @@ body { overscroll-behavior-y: none; }
 .chalk-steps b { color: #fff; }
 
 @media (max-width: 720px) {
-  .store-sign { flex-direction: column; gap: 18px; }
+  .shop-counter { flex-direction: column; align-items: stretch; padding-top: 56px; }
+  .shop-card { max-width: none; }
+  .shop-prodrow { right: 16px; gap: 14px; }
+  .shop-prod { font-size: 2.6rem; }
   .special-tag { flex: none; width: 100%; transform: rotate(0.8deg); }
   .price-tag { padding: 7px 16px 7px 24px; font-size: 0.78rem; }
   .tray-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
