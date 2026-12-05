@@ -649,15 +649,41 @@ main.bare > * { animation: none; }
 }
 /* CSS-drawn mixing bowl */
 .bake-bowl { position: relative; width: 250px; height: 138px; }
+/* soft ground shadow under the bowl */
+.bake-bowl::before {
+  content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 20px; border-radius: 50%; z-index: 1;
+  background: rgba(74, 43, 20, 0.28); filter: blur(3px);
+}
 .bake-bowl-rim {
   position: absolute; top: 0; left: 0; right: 0; height: 30px; z-index: 3;
-  border-radius: 50%; background: #43b3a3; border: 4px solid #1e6659;
+  border-radius: 50%; border: 4px solid #1e6659;
+  background:
+    radial-gradient(ellipse at 30% 35%, rgba(255, 255, 255, 0.4), transparent 55%),
+    linear-gradient(#4cc4b2, #33a08e);
+}
+/* glossy streak on the rim */
+.bake-bowl-rim::after {
+  content: ''; position: absolute; top: 5px; left: 14%;
+  width: 60px; height: 10px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5); filter: blur(1px);
 }
 .bake-bowl-body {
   position: absolute; top: 14px; left: 7px; right: 7px; bottom: 0; z-index: 2;
-  background: #2f9d8d; border: 4px solid #1e6659; border-top: none;
+  background: linear-gradient(#38ab98 0%, #2c9384 55%, #1f7567 100%);
+  border: 4px solid #1e6659; border-top: none;
   border-radius: 0 0 110px 110px / 0 0 72px 72px;
-  box-shadow: inset 0 -16px 0 rgba(0, 0, 0, 0.12);
+  box-shadow:
+    inset 0 14px 16px rgba(0, 0, 0, 0.2),   /* depth under the rim */
+    inset 0 -16px 0 rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+/* glossy highlight on the body's left */
+.bake-bowl-body::before {
+  content: ''; position: absolute; top: 16%; left: 9%;
+  width: 22px; height: 56%; border-radius: 14px;
+  background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  transform: rotate(-8deg);
 }
 /* bowl contents — realistic batter that fills and recolors */
 .bake-fill {
@@ -1451,7 +1477,7 @@ body { overscroll-behavior-y: none; }
 }
 .bs-station.over { box-shadow: 0 0 0 4px var(--gold), 0 10px 26px rgba(0,0,0,0.3); }
 .bs-station .bake-mixer { top: -14px; left: 52%; }
-.bs-station .bake-bowl { transform: scale(0.72); transform-origin: center bottom; }
+.bs-station .bake-bowl { transform: scale(0.82); transform-origin: center bottom; }
 .bs-station-hint {
   position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
   font-size: 0.72rem; font-weight: 700; color: rgba(255,248,238,0.9);
@@ -1484,7 +1510,7 @@ body { overscroll-behavior-y: none; }
   .bs-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
   .bs-card { min-height: 96px; }
   .bs-icon-img { width: 44px; height: 44px; }
-  .bs-station .bake-bowl { transform: scale(0.6); }
+  .bs-station .bake-bowl { transform: scale(0.66); }
   .bs-choices { grid-template-columns: repeat(3, 1fr); }
 }
 
