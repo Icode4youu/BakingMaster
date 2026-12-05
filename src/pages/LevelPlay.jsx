@@ -81,16 +81,36 @@ function Results({ level, result, onRetry }) {
   return (
     <div className={`results ${result.passed ? 'passed' : 'failed'}`}>
       {result.passed && <Confetti />}
-      <div className="results-emoji">{result.perfect ? '💯' : result.passed ? '🎉' : '🧁'}</div>
-      <h2>
-        {isFinal
-          ? 'Congratulations, Bake Master!'
-          : result.perfect
-            ? 'Perfect score!'
-            : result.passed
-              ? 'Level passed!'
-              : 'Keep practicing!'}
-      </h2>
+      {level.type === 'sim' && result.passed ? (
+        <>
+          <div className="bake-result-art" aria-hidden="true">
+            {[0, 1, 2].map((k) => (
+              <span
+                key={k}
+                className="bra-steam"
+                style={{ left: `${40 + k * 10}%`, animationDelay: `${k * 0.55}s` }}
+              />
+            ))}
+            <div className="bra-plate">
+              <span className="bra-food">{level.productEmoji}</span>
+            </div>
+          </div>
+          <h2>Congrats! You made a {level.productName}!</h2>
+        </>
+      ) : (
+        <>
+          <div className="results-emoji">{result.perfect ? '💯' : result.passed ? '🎉' : '🧁'}</div>
+          <h2>
+            {isFinal
+              ? 'Congratulations, Bake Master!'
+              : result.perfect
+                ? 'Perfect score!'
+                : result.passed
+                  ? 'Level passed!'
+                  : 'Keep practicing!'}
+          </h2>
+        </>
+      )}
       <p className="results-score">
         {result.correct} / {result.total} correct — {result.percent}%
       </p>
