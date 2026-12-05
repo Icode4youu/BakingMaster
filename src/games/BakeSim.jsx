@@ -260,7 +260,7 @@ export default function BakeSim({ level, onFinish }) {
                   className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
                     drag?.opt.label === opt.label ? 'dragging' : ''
                   }`}
-                  style={{ left: `${slot.l}%`, top: `${slot.t}%`, transform: 'translateX(-50%)' }}
+                  style={{ left: slot.l, top: slot.t, transform: 'translateX(-50%)' }}
                   onPointerDown={(e) => startDrag(e, opt)}
                 >
                   <ItemIcon opt={opt} />
