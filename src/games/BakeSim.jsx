@@ -4,23 +4,14 @@ import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 150
 
-function shuffle(arr) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
 
-// Counter layout — the real ingredients sit around the bowl like objects
-// on a workbench (percent positions relative to the counter stage).
+// Counter layout — the real ingredients sit around the bowl in recipe
+// order: dry ingredients up top, wet down the sides, butter front.
 const SLOTS = [
-  { l: '7%', t: '5%' }, { l: '23%', t: '1%' }, { l: '40%', t: '4%' },
-  { l: '57%', t: '1%' }, { l: '74%', t: '4%' }, { l: '88%', t: '8%' },
-  { l: '4%', t: '52%' }, { l: '16%', t: '74%' }, { l: '34%', t: '82%' },
-  { l: '60%', t: '82%' }, { l: '78%', t: '74%' }, { l: '90%', t: '52%' },
-  { l: '47%', t: '86%' }, { l: '13%', t: '30%' }, { l: '84%', t: '30%' },
+  { l: '10%', t: '4%' }, { l: '30%', t: '2%' }, { l: '52%', t: '4%' }, { l: '72%', t: '2%' }, // back row
+  { l: '5%', t: '55%' }, { l: '88%', t: '55%' }, // sides
+  { l: '32%', t: '82%' }, { l: '62%', t: '82%' }, // front row
+  { l: '88%', t: '28%' }, { l: '5%', t: '28%' }, // extra slots for impostors
 ]
 
 // What each item does INSIDE the bowl, derived from its label.
@@ -111,13 +102,12 @@ export default function BakeSim({ level, onFinish }) {
   const bowlRef = useRef(null)
   const busy = useRef(false)
 
-  // Everything on the counter: the recipe's ingredients (+ any impostors).
+  // Everything on the counter, arranged in recipe order (+ any impostors).
   const items = useMemo(
-    () =>
-      shuffle([
-        ...steps.map((s, i) => ({ ...s.item, stepIdx: i })),
-        ...(level.simExtras || []).map((e) => ({ ...e, stepIdx: -1 })),
-      ]),
+    () => [
+      ...steps.map((s, i) => ({ ...s.item, stepIdx: i })),
+      ...(level.simExtras || []).map((e) => ({ ...e, stepIdx: -1 })),
+    ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [level]
   )
