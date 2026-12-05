@@ -2,8 +2,8 @@ import { useEffect } from 'react'
 
 // Elements that fade/slide in as they enter the viewport.
 const AUTO_SELECTORS =
-  '.reveal, .lesson-block, .guide-stitch, .level-card, .side-card, ' +
-  '.hub-card, .home-section, .summary-card, .badge-grid > *, .results, .quiz-card'
+  '.reveal, .lesson-block, .level-card, .side-card, .menu-tile, ' +
+  '.jp-group, .shelf-panel, .stat-ribbon, .summary-card, .badge-grid > *, .results'
 
 // Adds .reveal + .visible transitions to matching elements as they scroll in.
 export function useScrollReveal(deps = []) {

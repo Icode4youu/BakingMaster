@@ -73,26 +73,32 @@ export default function StudyGuide() {
             {p.emoji} {p.name}
           </h2>
           <p className="muted">{p.tagline}</p>
-          <h3>Ingredients</h3>
-          <table className="recipe-table">
-            <tbody>
-              {p.ingredients.map((i) => (
-                <tr key={i.name}>
-                  <td>{i.name}</td>
-                  <td className="recipe-amount">{i.amount}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <h3>Procedure</h3>
-          <ol className="steps-list">
-            {p.steps.map((s, i) => (
-              <li key={i}>
-                <span className="step-num">{i + 1}</span>
-                <span>{s}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="recipe-cols">
+            <div>
+              <h3>Ingredients</h3>
+              <table className="recipe-table">
+                <tbody>
+                  {p.ingredients.map((i) => (
+                    <tr key={i.name}>
+                      <td>{i.name}</td>
+                      <td className="recipe-amount">{i.amount}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <h3>Procedure</h3>
+              <ol className="steps-list">
+                {p.steps.map((s, i) => (
+                  <li key={i}>
+                    <span className="step-num">{i + 1}</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </section>
       ))}
 

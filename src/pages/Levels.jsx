@@ -32,7 +32,7 @@ export default function Levels() {
               {mastered && <span className="master-chip">👑 {p.masterBadge}</span>}
               {!unlocked && <span className="locked-chip">🔒</span>}
             </h2>
-            <div className="level-list">
+            <div className="level-grid">
               {productLevels.map((lvl) => {
                 const open = isLevelUnlocked(lvl.id)
                 const result = levelResults[lvl.id]
