@@ -141,7 +141,7 @@ export default function BakeSim({ level, onFinish }) {
           setSwirlKey((k) => k + 1)
           setTimeout(() => setToolAnim(null), 900)
         } else {
-          setDeposits((d) => [...d, { key, fx }])
+          setDeposits((d) => [...d, { key, fx, icon: step.item.icon }])
           setPiece({ fx, icon: step.item.icon, key })
         }
         setToss(null)
@@ -280,6 +280,18 @@ export default function BakeSim({ level, onFinish }) {
                   )}
                 </div>
               )}
+              {/* every ingredient you've added stays floating in the mix */}
+              <div className="bake-added">
+                {deposits.map((d, i) => (
+                  <span
+                    key={d.key}
+                    className="bake-chip"
+                    style={{ left: `${10 + ((i * 19) % 72)}%`, top: `${(i * 23) % 58}%` }}
+                  >
+                    {d.icon}
+                  </span>
+                ))}
+              </div>
               <div className="bake-bowl-body" />
               <div className="bake-bowl-rim" />
               {deposits.length > 0 && (
@@ -302,6 +314,19 @@ export default function BakeSim({ level, onFinish }) {
                 <span key={toolAnim.key} className="bake-tool-anim">
                   {toolAnim.icon}
                 </span>
+              )}
+              {/* the finished bake rises out of the bowl */}
+              {finished && !timedOut && (
+                <>
+                  <span className="bake-product">{level.productEmoji}</span>
+                  {[0, 1, 2].map((k) => (
+                    <span
+                      key={`st${k}`}
+                      className="bake-steam"
+                      style={{ left: `${40 + k * 10}%`, animationDelay: `${k * 0.55}s` }}
+                    />
+                  ))}
+                </>
               )}
             </div>
           </div>
