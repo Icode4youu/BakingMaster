@@ -1710,3 +1710,89 @@ body { overscroll-behavior-y: none; }
   .tray-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   .cup { width: 38px; height: 38px; }
 }
+
+/* ---------- achievements v2: medals & grouped badges ---------- */
+.summary-card { position: relative; border-top: 4px solid var(--border); }
+.summary-ic { position: absolute; top: 10px; right: 12px; font-size: 1.3rem; opacity: 0.9; }
+.sc-rust { border-top-color: #b8542e; }
+.sc-gold { border-top-color: #d9a03f; }
+.sc-purple { border-top-color: #7a5ea8; }
+.sc-green { border-top-color: #4e8a5a; }
+.sc-rust .summary-num { color: #b8542e; }
+.sc-gold .summary-num { color: #a07d14; }
+.sc-purple .summary-num { color: #7a5ea8; }
+.sc-green .summary-num { color: #3d7549; }
+
+/* trophy shelf — dark wood display for the four master medals */
+.medal-shelf {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px; margin-top: 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 3px, transparent 3px 90px),
+    linear-gradient(#4a3121, #35251a);
+  border: 3px solid var(--cocoa); border-radius: 16px; padding: 26px 20px 22px;
+}
+.medal { text-align: center; color: #f3e6cd; }
+.medal-badge {
+  position: relative; width: 80px; height: 80px; margin: 0 auto 10px;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem; z-index: 1;
+  background: radial-gradient(circle at 35% 28%, #f6d78a, #d9a03f 58%, #a8752a);
+  border: 5px solid #8a6134;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.4), inset 0 -8px 12px rgba(0, 0, 0, 0.18);
+}
+/* ribbon tails */
+.medal-badge::before, .medal-badge::after {
+  content: ''; position: absolute; bottom: -14px; width: 15px; height: 22px; z-index: -1;
+  background: linear-gradient(#c05c30, #8c3a1f);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.medal-badge::before { left: 16px; transform: rotate(14deg); }
+.medal-badge::after { right: 16px; transform: rotate(-14deg); }
+.medal:not(.earned) .medal-badge {
+  background: radial-gradient(circle at 35% 28%, #9c8a6e, #6e5c44 70%);
+  filter: grayscale(0.6); opacity: 0.55;
+}
+.medal:not(.earned) .medal-badge::before,
+.medal:not(.earned) .medal-badge::after { background: linear-gradient(#7a6a54, #54473a); }
+.medal strong { display: block; font-size: 0.9rem; margin-top: 2px; }
+.medal-sub { display: block; font-size: 0.72rem; color: #cfb898; }
+.medal-status { display: block; font-size: 0.72rem; margin-top: 4px; color: #d9a03f; font-weight: 700; }
+.medal:not(.earned) .medal-status { color: #a59780; }
+
+/* level badges grouped per product */
+.badge-product { margin-top: 16px; }
+.bp-head {
+  display: flex; align-items: center; gap: 8px; font-weight: 800;
+  font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 8px;
+}
+.bp-done {
+  font-size: 0.68rem; font-weight: 800; color: #8a6134;
+  background: var(--gold); padding: 2px 9px; border-radius: 4px;
+}
+.bp-badges {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px;
+}
+.lb-card {
+  position: relative; background: #fffdf8; border: 2px solid var(--border);
+  border-left-width: 6px; border-radius: 10px; padding: 10px 14px;
+  filter: grayscale(0.4); opacity: 0.62;
+}
+.lb-card.earned { filter: none; opacity: 1; }
+.lb-card.t-picklist { border-left-color: #7a5ea8; }
+.lb-card.t-match { border-left-color: #b8860b; }
+.lb-card.t-sequence { border-left-color: #4e8a5a; }
+.lb-card.t-final { border-left-color: #b8542e; }
+.lb-type {
+  display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
+  color: var(--muted); text-transform: uppercase;
+}
+.lb-card strong { display: block; font-size: 0.95rem; margin: 2px 0; }
+.lb-status { font-size: 0.76rem; color: var(--muted); }
+.lb-card.perfect .lb-status { color: #a07d14; font-weight: 800; }
+/* rotated perfect-score stamp */
+.lb-stamp {
+  position: absolute; top: -10px; right: -8px;
+  font-size: 1.35rem; transform: rotate(14deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
