@@ -4,14 +4,6 @@ import { sfx } from '../lib/sfx'
 
 const TIME_LIMIT = 150
 
-// Batter color inside the bowl, per product.
-const BATTER = {
-  'soft-roll': '#f0d289',
-  cookie: '#d9a05b',
-  'swiss-roll': '#f7e7b4',
-  'moist-chocolate': '#8a5a3a',
-}
-
 function shuffle(arr) {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
@@ -32,6 +24,44 @@ const SLOTS = [
   { l: '56%', t: '86%' }, { l: '72%', t: '80%' },
 ]
 
+// What each item does INSIDE the bowl, derived from its label.
+// Ingredient words are checked first; everything else is a tool/action.
+function fxOf(opt) {
+  const l = opt.label.toLowerCase()
+  if (/brush|frost|dust|torch/.test(l)) return 'tool' // action labels w/ ingredient words
+  if (/egg/.test(l)) return 'egg'
+  if (/cocoa/.test(l)) return 'cocoa'
+  if (/water|milk|oil/.test(l)) return 'liquid'
+  if (/butter|chips|jam|cream/.test(l)) return 'chunk'
+  if (/flour|sugar|soda|salt|powder|yeast|dry/.test(l)) return 'dry'
+  return 'tool'
+}
+
+// Batter color contribution per deposit type (RGB).
+const FX_RGB = {
+  dry: [240, 223, 174],
+  cocoa: [104, 66, 42],
+  liquid: [247, 237, 210],
+  egg: [246, 207, 99],
+  chunk: [233, 192, 124],
+}
+
+// Blend all deposits into the current batter color.
+function mixColor(deposits) {
+  if (!deposits.length) return null
+  const base = [236, 225, 200]
+  let [r, g, b, w] = [...base, 1]
+  for (const d of deposits) {
+    const c = FX_RGB[d.fx] || base
+    const weight = d.fx === 'cocoa' ? 3 : 1
+    r += c[0] * weight
+    g += c[1] * weight
+    b += c[2] * weight
+    w += weight
+  }
+  return `rgb(${Math.round(r / w)}, ${Math.round(g / w)}, ${Math.round(b / w)})`
+}
+
 // An item tossed into the bowl — arcs through the air, then plops in.
 function TossChip({ opt, from, to }) {
   return (
@@ -51,12 +81,16 @@ function TossChip({ opt, from, to }) {
 }
 
 // BAKE-ING! final game: the counter holds every tool & ingredient — drag
-// (or tap) them into the bowl in correct recipe order. Wrong picks bounce.
+// (or tap) them into the bowl in correct recipe order. The bowl fills up
+// for real: liquids raise the level, cocoa turns it brown, eggs crack in.
 export default function BakeSim({ level, onFinish }) {
   const steps = level.sim
   const [idx, setIdx] = useState(0) // next expected step
   const [mistakes, setMistakes] = useState(0)
-  const [added, setAdded] = useState([]) // items in the bowl
+  const [deposits, setDeposits] = useState([]) // ingredients in the bowl
+  const [piece, setPiece] = useState(null) // {fx, icon, key} visible last drop
+  const [toolAnim, setToolAnim] = useState(null) // {icon, key}
+  const [swirlKey, setSwirlKey] = useState(0)
   const [finished, setFinished] = useState(false)
   const [timedOut, setTimedOut] = useState(false)
   const [shake, setShake] = useState(null)
@@ -79,7 +113,8 @@ export default function BakeSim({ level, onFinish }) {
   )
 
   const step = steps[Math.min(idx, steps.length - 1)]
-  const batter = BATTER[level.productId] || BATTER['soft-roll']
+  const fillH = Math.min(64, 10 + deposits.length * 9)
+  const mixCol = mixColor(deposits)
 
   function attempt(opt, pos) {
     if (finished || busy.current) return
@@ -96,7 +131,19 @@ export default function BakeSim({ level, onFinish }) {
       })
       setTimeout(() => {
         sfx.pop()
-        setAdded((a) => [...a, step.item])
+        const fx = fxOf(step.item)
+        const key = Date.now()
+        if (fx === 'tool') {
+          // Tools do their work over the bowl — nothing stays inside,
+          // but any loose pieces on the surface get mixed in.
+          setPiece(null)
+          setToolAnim({ icon: step.item.icon, key })
+          setSwirlKey((k) => k + 1)
+          setTimeout(() => setToolAnim(null), 900)
+        } else {
+          setDeposits((d) => [...d, { key, fx }])
+          setPiece({ fx, icon: step.item.icon, key })
+        }
         setToss(null)
         setWobble(true)
         setTimeout(() => setWobble(false), 500)
@@ -197,44 +244,49 @@ export default function BakeSim({ level, onFinish }) {
           >
             <span className="bake-drop-hint">{zoneHot ? 'Release to add!' : 'Drop items here'}</span>
             <div className="bake-bowl">
-              <div
-                key={added.length}
-                className="bake-batter"
-                style={{
-                  background: batter,
-                  '--fill': 0.3 + (added.length / steps.length) * 0.7,
-                }}
-              />
+              {/* batter — starts empty, fills & recolors as items land */}
+              {mixCol && (
+                <div key={deposits.length} className="bake-fill" style={{ height: fillH, background: mixCol }}>
+                  <div className="bake-surface" style={{ background: mixCol }} />
+                  {swirlKey > 0 && <span key={swirlKey} className="bake-swirl" />}
+                  {/* the last thing dropped in, sitting on the surface */}
+                  {piece?.fx === 'egg' && (
+                    <span key={piece.key} className="bake-egg">
+                      <i className="yolk" />
+                    </span>
+                  )}
+                  {piece?.fx === 'dry' && <span key={piece.key} className="bake-mound" />}
+                  {piece?.fx === 'cocoa' && <span key={piece.key} className="bake-mound cocoa" />}
+                  {piece?.fx === 'chunk' && (
+                    <span key={piece.key} className="bake-piece">
+                      {piece.icon}
+                    </span>
+                  )}
+                </div>
+              )}
               <div className="bake-bowl-body" />
               <div className="bake-bowl-rim" />
-              {added.length > 0 && (
+              {deposits.length > 0 && (
                 <>
-                  <span key={`s${added.length}`} className="bake-splash" />
+                  <span key={`s${deposits.length}`} className="bake-splash" />
                   {[0, 1, 2].map((k) => (
                     <span
-                      key={`d${added.length}-${k}`}
+                      key={`d${deposits.length}-${k}`}
                       className="bake-drop"
                       style={{
                         left: `${36 + k * 14}%`,
-                        background: batter,
+                        background: mixCol,
                         animationDelay: `${k * 50}ms`,
                       }}
                     />
                   ))}
                 </>
               )}
-              <div className="bake-added">
-                {added.map((it, i) => (
-                  <span
-                    key={i}
-                    className="bake-chip"
-                    title={it.label}
-                    style={{ left: `${8 + ((i * 23) % 72)}%`, top: `${(i * 29) % 52}%` }}
-                  >
-                    {it.icon}
-                  </span>
-                ))}
-              </div>
+              {toolAnim && (
+                <span key={toolAnim.key} className="bake-tool-anim">
+                  {toolAnim.icon}
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -250,7 +302,7 @@ export default function BakeSim({ level, onFinish }) {
         <div className={`feedback ${timedOut ? 'bad' : 'good'}`}>
           <strong>
             {timedOut
-              ? `Time's up! You finished ${added.length} of ${steps.length} steps.`
+              ? `Time's up! You finished ${idx} of ${steps.length} steps.`
               : mistakes === 0
                 ? 'Flawless bake — not a single slip! 👨‍🍳'
                 : `Bake complete with ${mistakes} slip${mistakes === 1 ? '' : 's'}.`}
@@ -260,7 +312,10 @@ export default function BakeSim({ level, onFinish }) {
 
       {finished && (
         <div className="quiz-actions">
-          <button className="btn primary" onClick={() => onFinish(added.length, steps.length + mistakes)}>
+          <button
+            className="btn primary"
+            onClick={() => onFinish(timedOut ? idx : steps.length, steps.length + mistakes)}
+          >
             See results
           </button>
         </div>
