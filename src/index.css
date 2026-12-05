@@ -71,6 +71,13 @@ main.bare > * { animation: none; }
 }
 .stat .ic { color: var(--gold); }
 .signin-link { font-weight: 700; cursor: pointer; }
+/* cloud sync status dot */
+.sync-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #cfb898; flex: 0 0 auto;
+}
+.sync-dot.ok { background: #6fd494; animation: pulseLow 2.4s ease-in-out infinite; }
+.sync-dot.err { background: #ff8f7a; }
 
 /* ---------- user chip + dropdown ---------- */
 .user-menu-wrap { position: relative; }
