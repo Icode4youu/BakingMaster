@@ -45,7 +45,7 @@ Tap each ingredient and pick the **correct amount**:
 | Salt | **½ tsp** | 1 tsp · 2 tsp |
 | Eggs | **2 pcs** | 1 pc · 3 pcs |
 | Evaporated milk | **300 mL** | 200 mL · 400 mL |
-| Butter | **80 g** | 60 g · 100 g |
+| Butter | **⅓ cup** | ¼ cup · ½ cup |
 
 *Any order works — each wrong amount picked counts as a slip.*
 

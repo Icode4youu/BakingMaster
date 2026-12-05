@@ -5,13 +5,11 @@ import { sfx } from '../lib/sfx'
 const TIME_LIMIT = 150
 
 
-// Counter layout — the real ingredients sit around the bowl in recipe
-// order: dry ingredients up top, wet down the sides, butter front.
+// Counter layout — tidy rows: dry ingredients in the back, wet ones
+// lined up in front of the bowl (percent positions on the counter).
 const SLOTS = [
-  { l: '10%', t: '4%' }, { l: '30%', t: '2%' }, { l: '52%', t: '4%' }, { l: '72%', t: '2%' }, // back row
-  { l: '5%', t: '55%' }, { l: '88%', t: '55%' }, // sides
-  { l: '32%', t: '82%' }, { l: '62%', t: '82%' }, // front row
-  { l: '88%', t: '28%' }, { l: '5%', t: '28%' }, // extra slots for impostors
+  { l: '8%', t: '4%' }, { l: '32%', t: '4%' }, { l: '56%', t: '4%' }, { l: '80%', t: '4%' }, // back row
+  { l: '18%', t: '78%' }, { l: '50%', t: '82%' }, { l: '82%', t: '78%' }, // front row
 ]
 
 // What each item does INSIDE the bowl, derived from its label.
@@ -262,7 +260,7 @@ export default function BakeSim({ level, onFinish }) {
                   className={`bake-item ${used ? 'used' : ''} ${shake === opt.label ? 'shake' : ''} ${
                     drag?.opt.label === opt.label ? 'dragging' : ''
                   }`}
-                  style={{ left: slot.l, top: slot.t }}
+                  style={{ left: `${slot.l}%`, top: `${slot.t}%`, transform: 'translateX(-50%)' }}
                   onPointerDown={(e) => startDrag(e, opt)}
                 >
                   <ItemIcon opt={opt} />

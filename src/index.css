@@ -803,9 +803,9 @@ main.bare > * { animation: none; }
 .bake-item.dragging { opacity: 0.3; }
 .bake-item.used { transform: scale(0.4) translateY(-10px); opacity: 0; pointer-events: none; }
 .bake-item.shake { animation: bakeShake 0.45s ease; }
-.bicon { font-size: 3rem; line-height: 1; }
-.bicon-img { height: 62px; width: auto; display: block; }
-.bicon.bp-img { height: 66px; margin: 0 auto; }
+.bicon { font-size: 3.4rem; line-height: 1; }
+.bicon-img { height: 82px; width: auto; display: block; }
+.bicon.bp-img { height: 78px; margin: 0 auto; }
 .bicon.toss-img { height: 64px; }
 .bicon.toss { font-size: 2.3rem; }
 /* "how much do you need?" amount picker */

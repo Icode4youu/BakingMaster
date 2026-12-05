@@ -40,7 +40,7 @@ export const products = [
       { action: 'Keep the salt away from the yeast — other side!', item: { icon: '🧂', img: '/items/salt.png', label: 'Salt', amount: '½ tsp', choices: ['½ tsp', '1 tsp', '2 tsp'] } },
       { action: 'Crack the eggs into the well.', item: { icon: '🥚', img: '/items/eggs.png', label: 'Eggs', amount: '2 pcs', choices: ['1 pc', '2 pcs', '3 pcs'] } },
       { action: 'Pour in the evaporated milk.', item: { icon: '🥛', img: '/items/milk.png', label: 'Evaporated milk', amount: '300 mL', choices: ['200 mL', '300 mL', '400 mL'] } },
-      { action: 'Work the butter into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.png', label: 'Butter', amount: '80 g', choices: ['60 g', '80 g', '100 g'] } },
+      { action: 'Work the butter into the dough, a little at a time.', item: { icon: '🧈', img: '/items/butter.png', label: 'Butter', amount: '⅓ cup', choices: ['¼ cup', '⅓ cup', '½ cup'] } },
     ],
     simExtras: [],
     quiz: [
