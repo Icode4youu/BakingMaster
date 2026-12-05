@@ -68,6 +68,7 @@ main.bare > * { animation: none; }
   background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(242, 229, 207, 0.3);
   color: #f2e5cf; padding: 4px 12px; border-radius: 8px;
   font-weight: 700; font-size: 0.88rem;
+  height: 34px; box-sizing: border-box;
 }
 .stat .ic { color: var(--gold); }
 .signin-link { font-weight: 700; cursor: pointer; }
@@ -85,8 +86,9 @@ main.bare > * { animation: none; }
   display: flex; align-items: center; gap: 8px; cursor: pointer;
   background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(242, 229, 207, 0.3);
   padding: 3px 10px 3px 4px; border-radius: 8px;
+  height: 34px; box-sizing: border-box;
 }
-.user-avatar { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; }
+.user-avatar { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; }
 .user-avatar.guest {
   background: var(--accent); color: #fff; font-weight: 800; font-size: 0.85rem;
   display: flex; align-items: center; justify-content: center; border-radius: 6px;
@@ -1352,9 +1354,10 @@ body { overscroll-behavior-y: none; }
   .site-header { padding: 0 16px; gap: 10px; flex-wrap: wrap; }
   .site-header nav { display: none; }
   .header-stats { margin-left: auto; gap: 6px; flex-wrap: nowrap; }
-  .header-stats .stat { padding: 3px 8px; font-size: 0.75rem; white-space: nowrap; }
+  .header-stats .stat { height: 30px; padding: 0 8px; font-size: 0.75rem; white-space: nowrap; }
   .pts-suffix { display: none; }
-  .user-chip { padding: 2px 6px 2px 2px; }
+  .user-chip { height: 30px; padding: 0 6px 0 2px; }
+  .user-avatar { width: 24px; height: 24px; }
   .page > h1 { font-size: 1.6rem; }
   .dh-main { padding: 22px 20px; }
   .dh-main h1 { font-size: 1.7rem; }
