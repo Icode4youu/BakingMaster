@@ -38,14 +38,14 @@ h1, h2, h3, .brand, .lp-sec-title, .quiz-prompt, .product-heading {
 }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
-main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 26px 28px 56px; }
+main { flex: 1; width: 100%; padding: 26px clamp(20px, 4vw, 72px) 56px; }
 main.bare { max-width: none; padding: 0; }
 main.bare > * { animation: none; }
 
 /* ---------- header: solid cocoa bar with gold rule ---------- */
 .site-header {
   display: flex; align-items: center; gap: 22px;
-  padding: 0 26px; min-height: 62px;
+  padding: 0 clamp(16px, 3vw, 48px); min-height: 62px;
   background: var(--cocoa); color: #f2e5cf;
   border-bottom: 3px solid var(--gold);
   position: sticky; top: 0; z-index: 50;
@@ -294,7 +294,7 @@ main.bare > * { animation: none; }
   background: var(--card); border: 2px solid var(--border); border-radius: 14px;
   padding: 20px 24px;
 }
-.shelf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+.shelf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; margin-top: 14px; }
 .shelf-card {
   display: flex; align-items: center; gap: 14px; text-align: left;
   border: 1.5px solid var(--border); border-radius: 10px; padding: 14px 16px;
@@ -384,7 +384,7 @@ main.bare > * { animation: none; }
   font-family: 'Nunito', sans-serif;
 }
 .locked-chip { font-size: 0.85rem; }
-.level-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 12px; margin-top: 14px; }
 .level-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
 .level-card {
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
@@ -617,7 +617,7 @@ main.bare > * { animation: none; }
     linear-gradient(160deg, #2a1c11 0%, #3d2817 55%, #553319 100%);
 }
 .lp-hero-inner {
-  max-width: 1180px; margin: 0 auto; padding: 64px 40px;
+  padding: 64px clamp(24px, 5vw, 96px);
   display: flex; flex-wrap: wrap; gap: 40px; align-items: center;
   position: relative; z-index: 1;
 }
@@ -675,9 +675,9 @@ main.bare > * { animation: none; }
 .lp-cta-note { margin: 14px 0 0; font-size: 0.8rem; color: #b89f80; }
 
 /* sections */
-.lp-section { padding: 64px 28px; }
+.lp-section { padding: 64px clamp(24px, 5vw, 96px); }
 .lp-section.alt { background: #ece0c8; }
-.lp-inner { max-width: 1150px; margin: 0 auto; }
+.lp-inner { margin: 0 auto; }
 .lp-inner-narrow { max-width: 720px; }
 .lp-sec-kicker {
   display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em;
@@ -701,7 +701,7 @@ main.bare > * { animation: none; }
 .lp-feature strong { font-size: 1rem; }
 .lp-feature p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
-.lp-level-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.lp-level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .lp-level {
   background: var(--card); border: 2px solid var(--border); border-radius: 10px;
   padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
@@ -752,7 +752,7 @@ main.bare > * { animation: none; }
 .lp-faq details p { margin: 0; padding: 0 20px 16px; color: var(--muted); font-size: 0.9rem; }
 
 .lp-cta {
-  padding: 64px 28px; text-align: center; color: #fff;
+  padding: 64px clamp(24px, 5vw, 96px); text-align: center; color: #fff;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 14px, transparent 14px 28px),
     linear-gradient(135deg, #2a1c11 0%, #3d2817 60%, #553319 100%);
@@ -761,7 +761,7 @@ main.bare > * { animation: none; }
 .lp-cta p { color: #ddc8ad; margin: 0 0 22px; }
 
 .lp-footer { background: #241709; color: #ddc8ad; padding: 26px 28px; }
-.lp-footer-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; max-width: 1150px; margin: 0 auto; }
+.lp-footer-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 0 clamp(0px, 3vw, 60px); }
 .lp-footer-brand { font-weight: 800; color: #fff; font-family: 'Fraunces', Georgia, serif; }
 .lp-footer-note { margin-left: auto; font-size: 0.78rem; opacity: 0.75; }
 
