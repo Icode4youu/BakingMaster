@@ -1732,9 +1732,9 @@ body { overscroll-behavior-y: none; }
     linear-gradient(#4a3121, #35251a);
   border: 3px solid var(--cocoa); border-radius: 16px; padding: 26px 20px 22px;
 }
-.medal { text-align: center; color: #f3e6cd; }
+.medal { text-align: center; color: #f3e6cd; padding-top: 6px; }
 .medal-badge {
-  position: relative; width: 80px; height: 80px; margin: 0 auto 10px;
+  position: relative; width: 80px; height: 80px; margin: 0 auto 22px;
   border-radius: 50%; display: flex; align-items: center; justify-content: center;
   font-size: 1.7rem; z-index: 1;
   background: radial-gradient(circle at 35% 28%, #f6d78a, #d9a03f 58%, #a8752a);
@@ -1743,12 +1743,12 @@ body { overscroll-behavior-y: none; }
 }
 /* ribbon tails */
 .medal-badge::before, .medal-badge::after {
-  content: ''; position: absolute; bottom: -14px; width: 15px; height: 22px; z-index: -1;
+  content: ''; position: absolute; bottom: -16px; width: 14px; height: 18px; z-index: -1;
   background: linear-gradient(#c05c30, #8c3a1f);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
 }
-.medal-badge::before { left: 16px; transform: rotate(14deg); }
-.medal-badge::after { right: 16px; transform: rotate(-14deg); }
+.medal-badge::before { left: 15px; transform: rotate(16deg); }
+.medal-badge::after { right: 15px; transform: rotate(-16deg); }
 .medal:not(.earned) .medal-badge {
   background: radial-gradient(circle at 35% 28%, #9c8a6e, #6e5c44 70%);
   filter: grayscale(0.6); opacity: 0.55;
@@ -1761,10 +1761,13 @@ body { overscroll-behavior-y: none; }
 .medal:not(.earned) .medal-status { color: #a59780; }
 
 /* level badges grouped per product */
-.badge-product { margin-top: 22px; }
+.badge-product {
+  margin-top: 18px; background: rgba(255, 252, 246, 0.55);
+  border: 1.5px solid var(--border); border-radius: 14px; padding: 14px 16px 16px;
+}
 .bp-head {
   display: flex; align-items: center; gap: 8px; font-weight: 800;
-  font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 8px;
+  font-family: 'Fraunces', serif; font-size: 1.05rem; margin-bottom: 10px;
 }
 .bp-done {
   font-size: 0.68rem; font-weight: 800; color: #8a6134;
@@ -1785,10 +1788,10 @@ body { overscroll-behavior-y: none; }
 .lb-card.t-final { border-left-color: #b8542e; }
 .lb-type {
   display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
-  color: var(--muted); text-transform: uppercase;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 3px;
 }
-.lb-card strong { display: block; font-size: 0.95rem; margin: 2px 0; }
-.lb-status { font-size: 0.76rem; color: var(--muted); }
+.lb-card strong { display: block; font-size: 0.95rem; margin: 3px 0 5px; }
+.lb-status { font-size: 0.76rem; color: var(--muted); display: block; }
 .lb-card.perfect .lb-status { color: #a07d14; font-weight: 800; }
 /* rotated perfect-score stamp */
 .lb-stamp {
