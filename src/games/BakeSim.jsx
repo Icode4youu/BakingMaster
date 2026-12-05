@@ -113,7 +113,7 @@ export default function BakeSim({ level, onFinish }) {
   )
 
   const step = steps[Math.min(idx, steps.length - 1)]
-  const fillH = Math.min(64, 10 + deposits.length * 9)
+  const fillH = Math.min(96, 14 + deposits.length * 10)
   const mixCol = mixColor(deposits)
 
   function attempt(opt, pos) {
@@ -215,8 +215,18 @@ export default function BakeSim({ level, onFinish }) {
 
       {/* ---------- cartoon kitchen scene ---------- */}
       <div className="bake-scene">
-        <div className="bake-wall" aria-hidden="true" />
+        <div className="bake-wall" aria-hidden="true">
+          <span className="bake-note" style={{ left: '7%', top: '14%', transform: 'rotate(-5deg)' }} />
+          <span className="bake-note" style={{ left: '15%', top: '22%', transform: 'rotate(3deg)' }} />
+          <span className="bake-note" style={{ left: '80%', top: '12%', transform: 'rotate(4deg)' }} />
+          <span className="bake-note" style={{ left: '88%', top: '20%', transform: 'rotate(-3deg)' }} />
+        </div>
         <div className="bake-counter">
+          <div className="bake-pin" aria-hidden="true">
+            <i className="ph" />
+            <i className="pb" />
+            <i className="ph" />
+          </div>
           {/* objects scattered on the counter */}
           {!finished &&
             items.map((opt, i) => {
@@ -243,6 +253,12 @@ export default function BakeSim({ level, onFinish }) {
             className={`bake-bowlzone bake-station ${zoneHot ? 'over' : ''} ${wobble ? 'wobble' : ''}`}
           >
             <span className="bake-drop-hint">{zoneHot ? 'Release to add!' : 'Drop items here'}</span>
+            <div className="bake-mixer" aria-hidden="true">
+              <i className="m-body" />
+              <i className="m-vent" />
+              <i className="m-beater" />
+              <i className="m-beater m2" />
+            </div>
             <div className="bake-bowl">
               {/* batter — starts empty, fills & recolors as items land */}
               {mixCol && (
