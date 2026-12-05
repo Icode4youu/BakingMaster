@@ -129,23 +129,40 @@ export function ProgressProvider({ storageKey = 'bm-progress-guest', children })
     return () => clearTimeout(t)
   }, [storageKey, state, cloudUserId, pushToCloud])
 
-  const recordLevelResult = useCallback((levelId, correct, total) => {
-    const percent = total === 0 ? 0 : Math.round((correct / total) * 100)
-    const result = {
-      correct,
-      total,
-      percent,
-      passed: percent >= PASS_PERCENT,
-      perfect: percent === 100,
-    }
-    setState((s) => {
-      const prev = s.levelResults[levelId]
-      // Keep the best attempt (points can't go down on a retake)
-      if (prev && prev.percent > percent) return s
-      return { ...s, levelResults: { ...s.levelResults, [levelId]: result } }
-    })
-    return result
-  }, [])
+  const [newBadges, setNewBadges] = useState([]) // badges earned but not yet celebrated
+
+  const recordLevelResult = useCallback(
+    (levelId, correct, total) => {
+      const percent = total === 0 ? 0 : Math.round((correct / total) * 100)
+      const result = {
+        correct,
+        total,
+        percent,
+        passed: percent >= PASS_PERCENT,
+        perfect: percent === 100,
+      }
+      // Queue the badge celebration when a level is passed for the first time
+      const wasPassed = !!state.levelResults[levelId]?.passed
+      const badge = levels.find((l) => l.id === levelId)?.badge
+      if (result.passed && !wasPassed && badge) {
+        setNewBadges((nb) => (nb.includes(badge) ? nb : [...nb, badge]))
+      }
+      setState((s) => {
+        const prev = s.levelResults[levelId]
+        // Keep the best attempt (points can't go down on a retake)
+        if (prev && prev.percent > percent) return s
+        return { ...s, levelResults: { ...s.levelResults, [levelId]: result } }
+      })
+      return result
+    },
+    [state.levelResults]
+  )
+
+  const consumeNewBadges = useCallback(() => {
+    const nb = newBadges
+    setNewBadges([])
+    return nb
+  }, [newBadges])
 
   const resetProgress = useCallback(() => {
     setState(initialState)
@@ -187,6 +204,8 @@ export function ProgressProvider({ storageKey = 'bm-progress-guest', children })
         stars,
         badges,
         perfectBadges,
+        newBadges,
+        consumeNewBadges,
         cloudUserId,
         syncError,
         lastSync,

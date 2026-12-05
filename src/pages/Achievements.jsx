@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useProgress } from '../context/ProgressContext'
 import { levels, isProductMastered } from '../data/levels'
 import { products } from '../data/products'
@@ -10,14 +11,88 @@ const LEVEL_STYLE = {
   sim: { cls: 't-final', icon: '🥣' },
 }
 
+// Baker rank tiers — ordered from lowest to highest.
+const RANKS = [
+  { stars: 0, label: 'Kitchen Newbie', icon: '🌱' },
+  { stars: 1, label: 'Junior Baker', icon: '🥄' },
+  { stars: 4, label: 'Apprentice Baker', icon: '🧁' },
+  { stars: 8, label: 'Skilled Baker', icon: '🥖' },
+  { stars: 12, label: 'Expert Baker', icon: '🏆' },
+  { stars: 16, label: 'Bake Master', icon: '👑' },
+]
+
+function ConfettiBurst() {
+  const pieces = Array.from({ length: 44 }, (_, i) => ({
+    left: Math.random() * 100,
+    delay: Math.random() * 0.8,
+    dur: 1.7 + Math.random() * 1.9,
+    size: 7 + Math.random() * 8,
+    color: ['#d14f6a', '#e8a33d', '#2f9e5f', '#7a5ea8', '#e2703a'][i % 5],
+    rot: Math.random() * 360,
+  }))
+  return (
+    <div className="confetti" aria-hidden="true">
+      {pieces.map((p, i) => (
+        <span
+          key={i}
+          style={{
+            left: `${p.left}%`,
+            width: p.size,
+            height: p.size,
+            background: p.color,
+            animationDelay: `${p.delay}s`,
+            animationDuration: `${p.dur}s`,
+            transform: `rotate(${p.rot}deg)`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 export default function Achievements() {
-  const { totalPoints, stars, badges, perfectBadges, levelResults } = useProgress()
+  const { totalPoints, stars, badges, perfectBadges, levelResults, newBadges, consumeNewBadges } =
+    useProgress()
+  const [celebrating, setCelebrating] = useState(false)
+  useEffect(() => {
+    if (newBadges.length) setCelebrating(true)
+  }, [newBadges.length])
+
+  // Baker rank progress — current tier + stars to the next one
+  const cur = [...RANKS].reverse().find((r) => stars >= r.stars) || RANKS[0]
+  const nxt = RANKS.find((r) => stars < r.stars) || null
+  const tierPct = nxt ? Math.round(((stars - cur.stars) / (nxt.stars - cur.stars)) * 100) : 100
 
   return (
     <div className="page">
       <a href="#/" className="back-link">← Dashboard</a>
       <h1>Achievements</h1>
       <p className="page-sub">Points, stars, badges, and rewards you've earned.</p>
+
+      {/* -------- new badge celebration -------- */}
+      {celebrating && (
+        <div className="badge-celebrate" role="dialog" aria-label="New badge unlocked">
+          <ConfettiBurst />
+          <div className="bc-card">
+            <span className="bc-emoji">🏅</span>
+            <h2>New badge{newBadges.length > 1 ? 's' : ''} unlocked!</h2>
+            <div className="bc-list">
+              {newBadges.map((b) => (
+                <span key={b} className="badge-chip gold">{b}</span>
+              ))}
+            </div>
+            <button
+              className="btn primary"
+              onClick={() => {
+                consumeNewBadges()
+                setCelebrating(false)
+              }}
+            >
+              Awesome!
+            </button>
+          </div>
+        </div>
+      )}
 
       <section className="progress-summary">
         <div className="summary-card sc-rust">
@@ -39,6 +114,29 @@ export default function Achievements() {
           <span className="summary-ic">💯</span>
           <span className="summary-num">{perfectBadges.length}</span>
           <span className="summary-label">Perfect scores</span>
+        </div>
+      </section>
+
+      {/* -------- baker rank ladder -------- */}
+      <section className="rank-track">
+        <div className="rt-now">
+          <span className="rt-icon">{cur.icon}</span>
+          <div>
+            <strong>{cur.label}</strong>
+            <small>Current rank</small>
+          </div>
+        </div>
+        <div className="rt-bar-wrap">
+          <div className="rt-bar">
+            <div className="rt-fill" style={{ width: `${tierPct}%` }} />
+          </div>
+          {nxt ? (
+            <span className="rt-next">
+              Next rank: <b>{nxt.icon} {nxt.label}</b> — {nxt.stars - stars} star{nxt.stars - stars === 1 ? '' : 's'} away
+            </span>
+          ) : (
+            <span className="rt-next">👑 Top rank achieved — you're the Bake Master!</span>
+          )}
         </div>
       </section>
 

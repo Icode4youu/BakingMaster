@@ -1796,3 +1796,52 @@ body { overscroll-behavior-y: none; }
   font-size: 1.35rem; transform: rotate(14deg);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
 }
+
+/* ---------- new badge celebration + rank track ---------- */
+.badge-celebrate {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(53, 37, 26, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.bc-card {
+  position: relative; z-index: 2;
+  background: #fffdf7; border: 3px solid var(--gold); border-radius: 18px;
+  padding: 32px 40px; text-align: center; max-width: 440px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.bc-emoji { font-size: 3.4rem; display: block; margin-bottom: 8px; }
+.bc-card h2 { font-family: 'Fraunces', serif; margin: 0 0 12px; }
+.bc-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 18px; }
+.badge-chip.gold {
+  background: linear-gradient(#f6d78a, #e0b054); border: 2px solid #a8752a;
+  color: #573817; font-weight: 800; padding: 5px 14px; border-radius: 999px;
+}
+
+/* baker rank ladder */
+.rank-track {
+  display: flex; align-items: center; gap: 18px; margin-top: 14px;
+  background: var(--card); border: 2px solid var(--border);
+  border-radius: 12px; padding: 16px 20px; flex-wrap: wrap;
+}
+.rt-now { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.rt-icon {
+  font-size: 1.7rem; width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(#f6d78a, #d9a03f); border: 3px solid #8a6134;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.rt-now strong { display: block; font-family: 'Fraunces', serif; font-size: 1.05rem; }
+.rt-now small { color: var(--muted); font-size: 0.74rem; }
+.rt-bar-wrap { flex: 1; min-width: 200px; }
+.rt-bar {
+  height: 12px; border-radius: 999px; background: #ecdfca;
+  border: 2px solid #d9c8a4; overflow: hidden; margin-bottom: 6px;
+}
+.rt-fill {
+  height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, #e8a33d, #d9a03f);
+  transition: width 0.5s ease;
+}
+.rt-next { font-size: 0.82rem; color: var(--ink-2); }
+.rt-next b { color: var(--accent); }
