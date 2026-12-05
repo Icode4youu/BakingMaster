@@ -804,8 +804,11 @@ main.bare > * { animation: none; }
 .bake-item.used { transform: scale(0.4) translateY(-10px); opacity: 0; pointer-events: none; }
 .bake-item.shake { animation: bakeShake 0.45s ease; }
 .bicon { font-size: 3rem; line-height: 1; }
-.bicon-img { height: 56px; width: auto; display: block; }
-.bicon.toss-img { height: 64px; }
+.bicon-img {
+  height: 58px; width: auto; display: block;
+  mix-blend-mode: multiply; /* hides the white JPEG backdrop on the counter */
+}
+.bicon.toss-img { height: 64px; mix-blend-mode: normal; }
 .bicon.toss { font-size: 2.3rem; }
 .blabel {
   background: rgba(255, 253, 247, 0.94); border: 2px solid var(--cocoa);
