@@ -32,6 +32,19 @@ export const products = [
       'Bake for at least 25 minutes.',
     ],
     distractors: ['Vinegar', 'Soy sauce', 'Chili flakes', 'Oatmeal', 'Ketchup', 'Mayonnaise'],
+    // BAKE-ING! simulation — one correct item per recipe step.
+    sim: [
+      { action: 'Sift the base flour into the bowl — yeast and sugar on one side, salt on the other.', item: { icon: '🌾', label: 'Bread flour' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🔥', label: 'Oven' }] },
+      { action: 'Add the liquid ingredients and start mixing.', item: { icon: '🥛', label: 'Evaporated milk' }, decoys: [{ icon: '🍶', label: 'Vinegar' }, { icon: '🧂', label: 'Salt' }] },
+      { action: 'Work the fat into the dough, a little at a time.', item: { icon: '🧈', label: 'Butter' }, decoys: [{ icon: '🍬', label: 'Sugar' }, { icon: '🥄', label: 'Whisk' }] },
+      { action: 'Work the dough until it turns smooth and elastic.', item: { icon: '👐', label: 'Knead by hand' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '🌀', label: 'Mixer' }] },
+      { action: 'Cover the bowl and let the dough double in size.', item: { icon: '⏳', label: 'Cover & proof' }, decoys: [{ icon: '🔥', label: 'Oven' }, { icon: '🖌️', label: 'Brush' }] },
+      { action: 'Deflate the dough and give it a quick second knead.', item: { icon: '👐', label: 'Punch down' }, decoys: [{ icon: '🥄', label: 'Whisk' }, { icon: '⚖️', label: 'Scale' }] },
+      { action: 'Portion the dough — each bun needs exactly 50 g.', item: { icon: '⚖️', label: 'Kitchen scale' }, decoys: [{ icon: '🥄', label: 'Spoon' }, { icon: '🖌️', label: 'Brush' }] },
+      { action: 'Move the shaped buns onto their baking surface.', item: { icon: '🍳', label: 'Greased sheet' }, decoys: [{ icon: '🥣', label: 'Mixing bowl' }, { icon: '🔥', label: 'Oven' }] },
+      { action: 'Give the doubled buns a shiny glaze before baking.', item: { icon: '🖌️', label: 'Brush egg white' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
+      { action: 'Finish the bake — at least 25 minutes of heat.', item: { icon: '🔥', label: 'Oven' }, decoys: [{ icon: '❄️', label: 'Fridge' }, { icon: '🥣', label: 'Bowl' }] },
+    ],
     quiz: [
       {
         prompt: 'How much bread flour is needed for the soft roll?',
@@ -104,6 +117,17 @@ export const products = [
       'Cool on the baking sheet for 5 minutes, then transfer to a wire rack.',
     ],
     distractors: ['Yeast', 'Fish sauce', 'Cocoa powder', 'Rice vinegar', 'Corn syrup', 'Gelatin'],
+    sim: [
+      { action: 'Set the oven to the right baking temperature.', item: { icon: '🔥', label: '175°C' }, decoys: [{ icon: '🌡️', label: '150°C' }, { icon: '🔥', label: '220°C' }] },
+      { action: 'Beat the fat and sugar together until light and fluffy.', item: { icon: '🧈', label: 'Butter & sugar' }, decoys: [{ icon: '🥚', label: 'Egg' }, { icon: '🍫', label: 'Choc chips' }] },
+      { action: 'Beat in the binder and the flavoring.', item: { icon: '🥚', label: 'Egg & vanilla' }, decoys: [{ icon: '🥛', label: 'Milk' }, { icon: '🧂', label: 'Salt' }] },
+      { action: 'Whisk the dry ingredients in a separate bowl.', item: { icon: '🌾', label: 'Flour, soda & salt' }, decoys: [{ icon: '🍬', label: 'Brown sugar' }, { icon: '🍫', label: 'Choc chips' }] },
+      { action: 'Combine wet and dry — stop as soon as it comes together.', item: { icon: '🥄', label: 'Gentle mix' }, decoys: [{ icon: '🌀', label: 'Mixer on high' }, { icon: '👐', label: 'Knead hard' }] },
+      { action: 'Fold in the sweet mix-in last.', item: { icon: '🍫', label: 'Chocolate chips' }, decoys: [{ icon: '🌾', label: 'More flour' }, { icon: '🧈', label: 'More butter' }] },
+      { action: 'Portion the dough onto the lined baking sheet.', item: { icon: '🥄', label: 'Tablespoon scoop' }, decoys: [{ icon: '⚖️', label: 'Scale' }, { icon: '👐', label: 'Bare hands' }] },
+      { action: 'Bake until the edges turn golden.', item: { icon: '⏲️', label: '10–12 min' }, decoys: [{ icon: '⏲️', label: '30 min' }, { icon: '❄️', label: 'Chill' }] },
+      { action: 'Let them set briefly, then move them to finish cooling.', item: { icon: '🌬️', label: 'Wire rack' }, decoys: [{ icon: '🍽️', label: 'Serving plate' }, { icon: '🔥', label: 'Back in oven' }] },
+    ],
     quiz: [
       {
         prompt: 'What does "creaming" the butter and sugar do?',
@@ -186,6 +210,17 @@ export const products = [
       'Re-roll the cake without the towel, chill, then slice and serve.',
     ],
     distractors: ['Butter', 'Evaporated milk', 'Bread flour', 'Baking soda', 'Cornstarch', 'Condensed milk'],
+    sim: [
+      { action: 'Heat the oven for the thin sponge.', item: { icon: '🔥', label: '180°C' }, decoys: [{ icon: '🔥', label: '175°C' }, { icon: '🌡️', label: '150°C' }] },
+      { action: 'Whip eggs and sugar until thick, pale, and tripled (ribbon stage).', item: { icon: '🥚', label: 'Eggs & sugar' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🥛', label: 'Milk' }] },
+      { action: 'Sift the dry ingredients and fold them in gently.', item: { icon: '🍰', label: 'Cake flour' }, decoys: [{ icon: '🍞', label: 'Bread flour' }, { icon: '🌽', label: 'Cornstarch' }] },
+      { action: 'Spread the batter evenly in the lined pan.', item: { icon: '🍳', label: 'Jelly roll pan' }, decoys: [{ icon: '🧁', label: 'Cupcake tin' }, { icon: '🥣', label: 'Bowl' }] },
+      { action: 'Bake the thin sponge — it cooks fast.', item: { icon: '⏲️', label: '10–12 min' }, decoys: [{ icon: '⏲️', label: '40 min' }, { icon: '⏲️', label: '25 min' }] },
+      { action: 'Dust a towel and flip the warm cake onto it.', item: { icon: '🍬', label: 'Powdered sugar' }, decoys: [{ icon: '🌾', label: 'Flour' }, { icon: '🧂', label: 'Salt' }] },
+      { action: 'Roll the sponge inside the towel and let it cool completely.', item: { icon: '🧺', label: 'Kitchen towel' }, decoys: [{ icon: '🖌️', label: 'Brush' }, { icon: '🔥', label: 'Oven' }] },
+      { action: 'Unroll the cooled cake and spread the filling evenly.', item: { icon: '🍓', label: 'Jam or cream' }, decoys: [{ icon: '🍫', label: 'Cocoa' }, { icon: '🧈', label: 'Butter' }] },
+      { action: 'Re-roll without the towel, then let it set before slicing.', item: { icon: '❄️', label: 'Chill' }, decoys: [{ icon: '🔥', label: 'Bake again' }, { icon: '🥣', label: 'Mix again' }] },
+    ],
     quiz: [
       {
         prompt: 'What gives a Swiss roll sponge most of its rise?',
@@ -263,6 +298,16 @@ export const products = [
       'Frost or dust with powdered sugar once completely cool.',
     ],
     distractors: ['Butter', 'Yeast', 'Brown sugar', 'Cream cheese', 'Condensed milk', 'Cornstarch'],
+    sim: [
+      { action: 'Heat the oven for the cake layers.', item: { icon: '🔥', label: '175°C' }, decoys: [{ icon: '🔥', label: '200°C' }, { icon: '🌡️', label: '150°C' }] },
+      { action: 'Sift all the dry ingredients together.', item: { icon: '🍫', label: 'Cocoa & dry mix' }, decoys: [{ icon: '🥚', label: 'Eggs' }, { icon: '🥛', label: 'Milk' }] },
+      { action: 'Add the wet ingredients and beat until the batter is smooth.', item: { icon: '🫗', label: 'Oil & eggs' }, decoys: [{ icon: '🧈', label: 'Butter' }, { icon: '🍶', label: 'Vinegar' }] },
+      { action: 'Stir in the secret ingredient that keeps the cake moist.', item: { icon: '💧', label: 'Hot water' }, decoys: [{ icon: '🧊', label: 'Ice water' }, { icon: '🥛', label: 'Cold milk' }] },
+      { action: 'Divide the thin batter into the prepared pans.', item: { icon: '🍳', label: 'Two cake pans' }, decoys: [{ icon: '🥣', label: 'One bowl' }, { icon: '🧁', label: 'Cupcake tin' }] },
+      { action: 'Bake until a toothpick comes out clean.', item: { icon: '⏲️', label: '30–35 min' }, decoys: [{ icon: '⏲️', label: '12 min' }, { icon: '⏲️', label: '1 hour' }] },
+      { action: 'Rest in the pans briefly, then move to the rack.', item: { icon: '🌬️', label: 'Wire rack' }, decoys: [{ icon: '❄️', label: 'Freezer' }, { icon: '🍽️', label: 'Plate' }] },
+      { action: 'Finish the cake — only once it has cooled completely.', item: { icon: '🍫', label: 'Frost & dust' }, decoys: [{ icon: '🔥', label: 'Torch it' }, { icon: '🥛', label: 'Pour milk' }] },
+    ],
     quiz: [
       {
         prompt: 'What makes this cake extra moist?',

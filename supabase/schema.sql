@@ -31,26 +31,33 @@ create trigger progress_touch
 -- Row Level Security: users can only read/write their OWN progress row.
 alter table public.progress enable row level security;
 
+drop policy if exists "Users read own progress" on public.progress;
 create policy "Users read own progress"
   on public.progress for select
   to authenticated
   using (auth.uid() = user_id);
 
+drop policy if exists "Users insert own progress" on public.progress;
 create policy "Users insert own progress"
   on public.progress for insert
   to authenticated
   with check (auth.uid() = user_id);
 
+drop policy if exists "Users update own progress" on public.progress;
 create policy "Users update own progress"
   on public.progress for update
   to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
+drop policy if exists "Users delete own progress" on public.progress;
 create policy "Users delete own progress"
   on public.progress for delete
   to authenticated
   using (auth.uid() = user_id);
+
+-- Table-level privileges for signed-in users (RLS still restricts rows).
+grant select, insert, update, delete on public.progress to authenticated;
 
 -- Optional: leaderboard view (top scorers by total points).
 -- Points live inside the JSON blob, so we compute the leaderboard in the

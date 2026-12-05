@@ -7,6 +7,7 @@ import QuizRunner from '../games/QuizRunner'
 import MatchGame from '../games/MatchGame'
 import PickList from '../games/PickList'
 import SequenceGame from '../games/SequenceGame'
+import BakeSim from '../games/BakeSim'
 
 // Convert level data into flat QuizRunner items.
 function buildItems(level) {
@@ -182,6 +183,8 @@ export default function LevelPlay({ id }) {
         <MatchGame key={attempt} level={level} onFinish={handleFinish} />
       ) : level.type === 'sequence' ? (
         <SequenceGame key={attempt} level={level} onFinish={handleFinish} />
+      ) : level.type === 'final' ? (
+        <BakeSim key={attempt} level={level} onFinish={handleFinish} />
       ) : (
         <QuizRunner key={attempt} items={buildItems(level)} onFinish={handleFinish} />
       )}

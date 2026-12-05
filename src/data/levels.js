@@ -75,7 +75,7 @@ const LEVEL_META = [
     type: 'final',
     title: 'BAKE-ING!',
     badge: 'Bake-Off Champ',
-    description: 'Final check! Answer everything correctly to finish the bake.',
+    description: 'Final bake! Grab the right tool or ingredient for every step of the recipe.',
   },
 ]
 
@@ -115,6 +115,7 @@ function buildLevels() {
       } else if (meta.type === 'sequence') {
         level.steps = p.steps
       } else if (meta.type === 'final') {
+        level.sim = p.sim
         level.parts = [
           { label: 'Part A – Multiple Choice', kind: 'mcq', items: p.quiz },
           orderPart(p),
