@@ -183,7 +183,7 @@ export default function LevelPlay({ id }) {
         <MatchGame key={attempt} level={level} onFinish={handleFinish} />
       ) : level.type === 'sequence' ? (
         <SequenceGame key={attempt} level={level} onFinish={handleFinish} />
-      ) : level.type === 'final' ? (
+      ) : level.type === 'sim' ? (
         <BakeSim key={attempt} level={level} onFinish={handleFinish} />
       ) : (
         <QuizRunner key={attempt} items={buildItems(level)} onFinish={handleFinish} />

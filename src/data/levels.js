@@ -54,10 +54,10 @@ const TEXT_ITEMS = {
 
 const LEVEL_META = [
   {
-    type: 'picklist',
+    type: 'sim',
     title: 'LIST-ING!',
     badge: 'Ingredient Lister',
-    description: 'Tap every ingredient in the recipe — but watch out for impostors!',
+    description: 'Drag the right tool or ingredient into the bowl — in recipe order!',
   },
   {
     type: 'match',
@@ -75,7 +75,7 @@ const LEVEL_META = [
     type: 'final',
     title: 'BAKE-ING!',
     badge: 'Bake-Off Champ',
-    description: 'Final bake! Grab the right tool or ingredient for every step of the recipe.',
+    description: 'Final check! Answer everything correctly to finish the bake.',
   },
 ]
 
@@ -95,7 +95,10 @@ function buildLevels() {
         description: meta.description,
         pointsPerCorrect: 10,
       }
-      if (meta.type === 'picklist') {
+      if (meta.type === 'sim') {
+        level.sim = p.sim
+        level.simExtras = p.simExtras || []
+      } else if (meta.type === 'picklist') {
         level.required = p.ingredients.map((i) => i.name)
         level.distractors = p.distractors
       } else if (meta.type === 'match') {
@@ -115,8 +118,6 @@ function buildLevels() {
       } else if (meta.type === 'sequence') {
         level.steps = p.steps
       } else if (meta.type === 'final') {
-        level.sim = p.sim
-        level.simExtras = p.simExtras || []
         level.parts = [
           { label: 'Part A – Multiple Choice', kind: 'mcq', items: p.quiz },
           orderPart(p),

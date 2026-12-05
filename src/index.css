@@ -804,6 +804,9 @@ main.bare > * { animation: none; }
 .bake-item.used { transform: scale(0.4) translateY(-10px); opacity: 0; pointer-events: none; }
 .bake-item.shake { animation: bakeShake 0.45s ease; }
 .bicon { font-size: 3rem; line-height: 1; }
+.bicon-img { height: 56px; width: auto; display: block; }
+.bicon.toss-img { height: 64px; }
+.bicon.toss { font-size: 2.3rem; }
 .blabel {
   background: rgba(255, 253, 247, 0.94); border: 2px solid var(--cocoa);
   border-radius: 999px; font-size: 0.68rem; font-weight: 800;

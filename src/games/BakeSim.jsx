@@ -62,6 +62,15 @@ function mixColor(deposits) {
   return `rgb(${Math.round(r / w)}, ${Math.round(g / w)}, ${Math.round(b / w)})`
 }
 
+// Renders the custom illustrated icon when the item has one, else the emoji.
+function ItemIcon({ opt, className = 'bicon' }) {
+  const [err, setErr] = useState(false)
+  if (opt.img && !err) {
+    return <img className={`${className}-img`} src={opt.img} alt={opt.label} onError={() => setErr(true)} />
+  }
+  return <span className={className}>{opt.icon}</span>
+}
+
 // An item tossed into the bowl — arcs through the air, then plops in.
 function TossChip({ opt, from, to }) {
   return (
@@ -75,7 +84,7 @@ function TossChip({ opt, from, to }) {
         '--apex': `${Math.min(from.y, to.y) - 90}px`,
       }}
     >
-      {opt.icon}
+      <ItemIcon opt={opt} className="bicon toss" />
     </span>
   )
 }
@@ -242,7 +251,7 @@ export default function BakeSim({ level, onFinish }) {
                   style={{ left: slot.l, top: slot.t }}
                   onPointerDown={(e) => startDrag(e, opt)}
                 >
-                  <span className="bicon">{opt.icon}</span>
+                  <ItemIcon opt={opt} />
                   <span className="blabel">{opt.label}</span>
                 </button>
               )
