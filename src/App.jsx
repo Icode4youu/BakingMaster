@@ -178,7 +178,7 @@ function BottomNav() {
 function Routed() {
   const parts = useHashRoute()
   const { user } = useAuth()
-  useScrollReveal(parts.join('/') + Boolean(user))
+  useScrollReveal([parts.join('/'), Boolean(user)])
 
   let content
   if (!user) content = <Landing />
